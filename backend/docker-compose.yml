@@ -1,0 +1,40 @@
+services:
+  api:
+    image: ghcr.io/OWNER/REPO/backend:latest # replace OWNER/REPO, or `build: .` for a local build
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file: .env # production secrets — never commit this file (see .dockerignore)
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # No `ports:` mapping to the host in production — only `api` needs to
+    # reach Postgres, and it does so over the compose network by service
+    # name, per Phase 1's Security doc (minimize exposed surface).
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+volumes:
+  pgdata:

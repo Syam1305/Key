@@ -1,0 +1,930 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/C:/Users/nsyam/.gradle/wrapper/dists/gradle-9.1.0-all/7wzd0jkjit61aq2p43wpjgij9/gradle-9.1.0/lib/native-platform-0.22-milestone-28.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Initialized native services in: C:\Users\nsyam\.gradle\native
+Initialized jansi services in: C:\Users\nsyam\.gradle\native
+Found daemon DaemonInfo{pid=1712, address=[cc49587c-4f4f-4370-8c3a-dc0f7c9556b0 port:52451, addresses:[/127.0.0.1]], state=Idle, lastBusy=1785653155515, context=DefaultDaemonContext[uid=5b0fecc5-e155-4421-aa1a-3e9532dee606,javaHome=C:\Program Files\Android\Android Studio\jbr,javaVersion=21,javaVendor=JetBrains s.r.o.,daemonRegistryDir=C:\Users\nsyam\.gradle\daemon,pid=1712,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=4G,-XX:ReservedCodeCacheSize=512m,-XX:+HeapDumpOnOutOfMemoryError,-Xmx8G,-Dfile.encoding=UTF-8,-Duser.country=IN,-Duser.language=en,-Duser.variant]} however its context does not match the desired criteria.
+JVM is incompatible.
+Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Java\jdk-24 (no JDK specified, using current Java home), daemonOpts=[-XX:MaxMetaspaceSize=4G, -XX:ReservedCodeCacheSize=512m, -XX:+HeapDumpOnOutOfMemoryError, -Xmx8G, -Dfile.encoding=UTF-8, -Duser.country=IN, -Duser.language=en, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=5b0fecc5-e155-4421-aa1a-3e9532dee606,javaHome=C:\Program Files\Android\Android Studio\jbr,javaVersion=21,javaVendor=JetBrains s.r.o.,daemonRegistryDir=C:\Users\nsyam\.gradle\daemon,pid=1712,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=4G,-XX:ReservedCodeCacheSize=512m,-XX:+HeapDumpOnOutOfMemoryError,-Xmx8G,-Dfile.encoding=UTF-8,-Duser.country=IN,-Duser.language=en,-Duser.variant]
+
+  Looking for a different daemon...
+The client will now receive all logging from the daemon (pid: 21724). The daemon log file: C:\Users\nsyam\.gradle\daemon\9.1.0\daemon-21724.out.log
+Starting 4th build in daemon [uptime: 59 mins 30.646 secs, performance: 98%, GC rate: 0.00/s, heap usage: 0% of 8 GiB, non-heap usage: 3% of 4 GiB]
+Using 18 worker leases.
+Invalidating in-memory cache of C:\TC\BIN\DS\All Program\dart\phase2_project\android\.gradle\9.1.0\fileHashes\fileHashes.bin
+Invalidating in-memory cache of C:\TC\BIN\DS\All Program\dart\phase2_project\android\.gradle\buildOutputCleanup\outputFiles.bin
+Invalidating in-memory cache of C:\TC\BIN\DS\All Program\dart\phase2_project\android\.gradle\9.1.0\fileHashes\resourceHashesCache.bin
+Now considering [C:\TC\BIN\DS\All Program\dart\phase2_project\android, C:\flutter\packages\flutter_tools\gradle] as hierarchies to watch
+Watching the file system is configured to be enabled if available
+File system watching is active
+Invalidating in-memory cache of C:\TC\BIN\DS\All Program\dart\phase2_project\android\.gradle\9.1.0\checksums\md5-checksums.bin
+Invalidating in-memory cache of C:\TC\BIN\DS\All Program\dart\phase2_project\android\.gradle\9.1.0\checksums\sha1-checksums.bin
+Invalidating in-memory cache of C:\TC\BIN\DS\All Program\dart\phase2_project\android\.gradle\9.1.0\checksums\sha256-checksums.bin
+Invalidating in-memory cache of C:\TC\BIN\DS\All Program\dart\phase2_project\android\.gradle\9.1.0\checksums\sha512-checksums.bin
+Starting Build
+Invalidating in-memory cache of C:\Users\nsyam\.gradle\caches\9.1.0\fileHashes\kotlinDslCompileAvoidanceClasspathHashCache.bin
+Invalidating in-memory cache of C:\Users\nsyam\.gradle\caches\9.1.0\fileHashes\fileHashes.bin
+Invalidating in-memory cache of C:\Users\nsyam\.gradle\caches\9.1.0\fileHashes\resourceHashesCache.bin
+Invalidating in-memory cache of C:\Users\nsyam\.gradle\caches\journal-1\file-access.bin
+Caching disabled for Kotlin DSL script compilation (Settings/TopLevel/stage1) because:
+  Build cache is disabled
+Now considering [C:\flutter\packages\flutter_tools\gradle, C:\TC\BIN\DS\All Program\dart\phase2_project\android] as hierarchies to watch
+Invalidating in-memory cache of C:\flutter\packages\flutter_tools\gradle\.gradle\buildOutputCleanup\outputFiles.bin
+
+> Configure project :gradle
+Evaluating project ':gradle' using build file 'C:\flutter\packages\flutter_tools\gradle\build.gradle.kts'.
+Resolved plugin [id: 'org.gradle.java-gradle-plugin']
+Resolved plugin [id: 'org.gradle.groovy']
+Resolved plugin [id: 'org.gradle.kotlin.kotlin-dsl', version: '6.2.0']
+Resolved plugin [id: 'org.jetbrains.kotlin.jvm', version: '2.2.20']
+Build 428571c4-e805-4d08-9e50-aaef5edaaa7f is started
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+WARNING: Unsupported Kotlin plugin version.
+The `embedded-kotlin` and `kotlin-dsl` plugins rely on features of Kotlin `2.2.0` that might work differently than in the requested version `2.2.20`.
+file or directory 'C:\flutter\packages\flutter_tools\gradle\src\main\java', not found
+Resolved plugin [id: 'dev.flutter.flutter-plugin-loader', version: '1.0.0']
+Resolved plugin [id: 'com.android.application', version: '9.0.1', apply: false]
+Resolved plugin [id: 'org.jetbrains.kotlin.android', version: '2.3.20', apply: false]
+Resolve mutations for :gradle:checkKotlinGradlePluginConfigurationErrors (Thread[#823,Execution worker,5,main]) started.
+:gradle:checkKotlinGradlePluginConfigurationErrors (Thread[#823,Execution worker,5,main]) started.
+Invalidating in-memory cache of C:\flutter\packages\flutter_tools\gradle\.gradle\9.1.0\executionHistory\executionHistory.bin
+
+> Task :gradle:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':gradle:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :gradle:compileKotlin (Thread[#823,Execution worker,5,main]) started.
+:gradle:compileKotlin (Thread[#823,Execution worker,5,main]) started.
+Resolve mutations for :gradle:pluginDescriptors (Thread[#830,Execution worker Thread 8,5,main]) started.
+:gradle:pluginDescriptors (Thread[#830,Execution worker Thread 8,5,main]) started.
+
+> Task :gradle:pluginDescriptors UP-TO-DATE
+Caching disabled for task ':gradle:pluginDescriptors' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':gradle:pluginDescriptors' as it is up-to-date.
+Resolve mutations for :gradle:processResources (Thread[#831,Execution worker Thread 9,5,main]) started.
+:gradle:processResources (Thread[#831,Execution worker Thread 9,5,main]) started.
+
+> Task :gradle:processResources UP-TO-DATE
+Caching disabled for task ':gradle:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':gradle:processResources' as it is up-to-date.
+
+> Task :gradle:compileKotlin
+Caching disabled for task ':gradle:compileKotlin' because:
+  Build cache is disabled
+Task ':gradle:compileKotlin' is not up-to-date because:
+  Value of input property 'kotlinJavaToolchainProvider.javaVersion' has changed for task ':gradle:compileKotlin'
+The input changes require a full rebuild for incremental task ':gradle:compileKotlin'.
+file or directory 'C:\flutter\packages\flutter_tools\gradle\src\main\java', not found
+Overriding '-Xjvm-default=all' to stable compiler plugin argument '-jvm-default=no-compatibility' in the presence of 'kotlin-dsl' plugin.
+file or directory 'C:\flutter\packages\flutter_tools\gradle\src\main\java', not found
+file or directory 'C:\flutter\packages\flutter_tools\gradle\src\main\java', not found
+file or directory 'C:\flutter\packages\flutter_tools\gradle\src\main\java', not found
+Kotlin source files: C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\AgpCommonExtensionWrapper.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\AppLinkSettings.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\BaseApplicationNameHandler.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\Deeplink.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\DependencyVersionChecker.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\FlutterAppPluginLoaderPlugin.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\FlutterExtension.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\FlutterPlugin.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\FlutterPluginConstants.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\FlutterPluginUtils.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\IntentFilterCheck.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\NativePluginLoaderReflectionBridge.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\plugins\PluginHandler.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\tasks\BaseFlutterTask.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\tasks\BaseFlutterTaskHelper.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\tasks\CopyFlutterJniLibsTask.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\tasks\DeepLinkJsonFromManifestTask.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\tasks\DeepLinkJsonFromManifestTaskHelper.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\tasks\FlutterTask.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\tasks\FlutterTaskHelper.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\VersionFetcher.kt, C:\flutter\packages\flutter_tools\gradle\src\main\kotlin\VersionUtils.kt
+Java source files: 
+Script source files: 
+Script file extensions: 
+Using Kotlin/JVM incremental compilation
+[KOTLIN] Kotlin compilation 'jdkHome' argument: C:\Program Files\Java\jdk-24
+Options for KOTLIN DAEMON: IncrementalCompilationOptions(super=CompilationOptions(compilerMode=INCREMENTAL_COMPILER, targetPlatform=JVM, reportCategories=[0, 3], reportSeverity=2, requestedCompilationResults=[0], kotlinScriptExtensions=[]), sourceChanges=org.jetbrains.kotlin.buildtools.api.SourcesChanges$Unknown@7cf2ba6c, classpathChanges=NotAvailableForNonIncrementalRun, workingDir=C:\flutter\packages\flutter_tools\gradle\build\kotlin\compileKotlin\cacheable, multiModuleICSettings=MultiModuleICSettings(buildHistoryFile=C:\flutter\packages\flutter_tools\gradle\build\kotlin\compileKotlin\local-state\build-history.bin, useModuleDetection=false), icFeatures=IncrementalCompilationFeatures(usePreciseJavaTracking=true, withAbiSnapshot=false, preciseCompilationResultsBackup=true, keepIncrementalCompilationCachesInMemory=true, enableUnsafeIncrementalCompilationForMultiplatform=false, enableMonotonousIncrementalCompileSetExpansion=true), outputFiles=[C:\flutter\packages\flutter_tools\gradle\build\classes\kotlin\main, C:\flutter\packages\flutter_tools\gradle\build\kotlin\compileKotlin\cacheable, C:\flutter\packages\flutter_tools\gradle\build\kotlin\compileKotlin\local-state])
+w: file:///C:/flutter/packages/flutter_tools/gradle/src/main/kotlin/Deeplink.kt:13:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///C:/flutter/packages/flutter_tools/gradle/src/main/kotlin/Deeplink.kt:15:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///C:/flutter/packages/flutter_tools/gradle/src/main/kotlin/Deeplink.kt:17:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///C:/flutter/packages/flutter_tools/gradle/src/main/kotlin/Deeplink.kt:19:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///C:/flutter/packages/flutter_tools/gradle/src/main/kotlin/FlutterPlugin.kt:13:8 'interface ApkVariant : Any, BaseVariant, InstallableVariant, AndroidArtifactVariant, InternalBaseVariant' is deprecated. Deprecated in Java.
+w: file:///C:/flutter/packages/flutter_tools/gradle/src/main/kotlin/FlutterPlugin.kt:662:69 'interface ApkVariant : Any, BaseVariant, InstallableVariant, AndroidArtifactVariant, InternalBaseVariant' is deprecated. Deprecated in Java.
+w: file:///C:/flutter/packages/flutter_tools/gradle/src/main/kotlin/FlutterPluginUtils.kt:12:8 'interface BaseVariantOutput : Any, OutputFile' is deprecated. Deprecated in Java.
+w: file:///C:/flutter/packages/flutter_tools/gradle/src/main/kotlin/plugins/PluginHandler.kt:168:70 Unchecked cast of 'NamedDomainObjectContainer<out BuildType>' to 'NamedDomainObjectContainer<BuildType>'.
+w: file:///C:/flutter/packages/flutter_tools/gradle/src/main/kotlin/plugins/PluginHandler.kt:169:75 Unchecked cast of 'NamedDomainObjectContainer<out BuildType>' to 'NamedDomainObjectContainer<BuildType>'.
+Finished executing kotlin compiler using DAEMON strategy
+Resolve mutations for :gradle:compileJava (Thread[#823,Execution worker,5,main]) started.
+:gradle:compileJava (Thread[#831,Execution worker Thread 9,5,main]) started.
+
+> Task :gradle:compileJava NO-SOURCE
+Skipping task ':gradle:compileJava' as it has no source files and no previous output files.
+Resolve mutations for :gradle:compileGroovy (Thread[#831,Execution worker Thread 9,5,main]) started.
+:gradle:compileGroovy (Thread[#831,Execution worker Thread 9,5,main]) started.
+
+> Task :gradle:compileGroovy NO-SOURCE
+Skipping task ':gradle:compileGroovy' as it has no source files and no previous output files.
+Resolve mutations for :gradle:classes (Thread[#831,Execution worker Thread 9,5,main]) started.
+:gradle:classes (Thread[#831,Execution worker Thread 9,5,main]) started.
+
+> Task :gradle:classes UP-TO-DATE
+Skipping task ':gradle:classes' as it has no actions.
+Resolve mutations for :gradle:jar (Thread[#831,Execution worker Thread 9,5,main]) started.
+:gradle:jar (Thread[#831,Execution worker Thread 9,5,main]) started.
+
+> Task :gradle:jar UP-TO-DATE
+Caching disabled for task ':gradle:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':gradle:jar' as it is up-to-date.
+Caching disabled for Kotlin DSL script compilation (Settings/TopLevel/stage2) because:
+  Build cache is disabled
+Settings evaluated using settings file 'C:\TC\BIN\DS\All Program\dart\phase2_project\android\settings.gradle.kts'.
+Projects loaded. Root project using build file 'C:\TC\BIN\DS\All Program\dart\phase2_project\android\build.gradle.kts'.
+Included projects: [root project 'ai_smart_keyboard_pro', project ':app', project ':flutter_secure_storage', project ':integration_test', project ':jni', project ':jni_flutter', project ':package_info_plus', project ':permission_handler_android', project ':sentry_flutter', project ':shared_preferences_android']
+
+> Configure project :
+Evaluating root project 'ai_smart_keyboard_pro' using build file 'C:\TC\BIN\DS\All Program\dart\phase2_project\android\build.gradle.kts'.
+
+> Configure project :app
+Evaluating project ':app' using build file 'C:\TC\BIN\DS\All Program\dart\phase2_project\android\app\build.gradle.kts'.
+Caching disabled for Kotlin DSL script compilation (Project/TopLevel/stage1) because:
+  Build cache is disabled
+Resolved plugin [id: 'com.android.application']
+Resolved plugin [id: 'org.jetbrains.kotlin.android']
+Resolved plugin [id: 'dev.flutter.flutter-gradle-plugin']
+WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+WARNING: The option setting 'android.newDsl=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Using default execution profile
+Build c25eb264-dbab-46d3-95ea-5c26bbd44650 is started
+Using Kotlin Gradle Plugin gradle813 variant
+Invalidating in-memory cache of C:\Users\nsyam\.gradle\caches\9.1.0\fileHashes\kotlinDslCompileAvoidanceClasspathHashCache.bin
+Invalidating in-memory cache of C:\Users\nsyam\.gradle\caches\9.1.0\fileHashes\fileHashes.bin
+Invalidating in-memory cache of C:\Users\nsyam\.gradle\caches\9.1.0\fileHashes\resourceHashesCache.bin
+Invalidating in-memory cache of C:\Users\nsyam\.gradle\caches\journal-1\file-access.bin
+Using Kotlin Gradle Plugin gradle813 variant
+Using Kotlin Gradle Plugin gradle813 variant
+Using Kotlin Gradle Plugin gradle813 variant
+Using Kotlin Gradle Plugin gradle813 variant
+Using Kotlin Gradle Plugin gradle813 variant
+Using Kotlin Gradle Plugin gradle813 variant
+Caching disabled for Kotlin DSL script compilation (Project/TopLevel/stage2) because:
+  Build cache is disabled
+w: file:///C:/TC/BIN/DS/All%20Program/dart/phase2_project/android/app/build.gradle.kts:17:1: 'fun Project.android(configure: Action<BaseAppModuleExtension>): Unit' is deprecated. Replaced by com.android.build.api.dsl.ApplicationExtension.
+This class is not used for the public extensions in AGP when android.newDsl=true, which is the default in AGP 9.0, and will be removed in AGP 10.0.
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+w: Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':app' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+
+> Configure project :flutter_secure_storage
+Evaluating project ':flutter_secure_storage' using build file 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\flutter_secure_storage-9.2.4\android\build.gradle'.
+Using default execution profile
+w: Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':flutter_secure_storage' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+
+> Configure project :integration_test
+Evaluating project ':integration_test' using build file 'C:\flutter\packages\integration_test\android\build.gradle.kts'.
+Resolved plugin [id: 'com.android.library']
+Using default execution profile
+w: Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':integration_test' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+
+> Configure project :jni
+Evaluating project ':jni' using build file 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\jni-1.0.3\android\build.gradle'.
+Using default execution profile
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+C/C++: android.ndkVersion from module build.gradle is [28.2.13676358]
+C/C++: android.ndkPath from module build.gradle is not set
+C/C++: ndk.dir in local.properties is not set
+C/C++: Not considering ANDROID_NDK_HOME because support was removed after deprecation period.
+C/C++: sdkFolder is C:\Users\nsyam\AppData\Local\Android\sdk
+w: Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':jni' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+
+> Configure project :jni_flutter
+Evaluating project ':jni_flutter' using build file 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\jni_flutter-1.0.2\android\build.gradle'.
+Using default execution profile
+w: Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':jni_flutter' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+
+> Configure project :package_info_plus
+Evaluating project ':package_info_plus' using build file 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\build.gradle'.
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+w: Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':package_info_plus' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+
+> Configure project :permission_handler_android
+Evaluating project ':permission_handler_android' using build file 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\permission_handler_android-12.1.0\android\build.gradle'.
+Using default execution profile
+w: Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':permission_handler_android' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+
+> Configure project :sentry_flutter
+Evaluating project ':sentry_flutter' using build file 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\build.gradle'.
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+w: Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':sentry_flutter' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+
+> Configure project :shared_preferences_android
+Evaluating project ':shared_preferences_android' using build file 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\shared_preferences_android-2.4.27\android\build.gradle.kts'.
+Resolved plugin [id: 'com.android.library']
+Using default execution profile
+w: Deprecated 'org.jetbrains.kotlin.android' plugin usage
+The 'org.jetbrains.kotlin.android' plugin in project ':shared_preferences_android' is no longer required for Kotlin support since AGP 9.0.
+Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+
+All projects evaluated.
+WARNING: Your Android app project: app located at: C:\TC\BIN\DS\All Program\dart\phase2_project\android\app\build.gradle.kts
+applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter. 
+Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): package_info_plus, sentry_flutter
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Task path ':sentry_flutter:compileDebugKotlin' matched project ':sentry_flutter'
+Task name matched 'compileDebugKotlin'
+Selected primary task 'compileDebugKotlin' from project :sentry_flutter
+Tasks to be executed: [task ':package_info_plus:checkKotlinGradlePluginConfigurationErrors', task ':package_info_plus:preBuild', task ':package_info_plus:preDebugBuild', task ':package_info_plus:generateDebugResources', task ':package_info_plus:packageDebugResources', task ':package_info_plus:processDebugNavigationResources', task ':package_info_plus:parseDebugLocalResources', task ':package_info_plus:generateDebugRFile', task ':package_info_plus:compileDebugKotlin', task ':package_info_plus:javaPreCompileDebug', task ':package_info_plus:compileDebugJavaWithJavac', task ':package_info_plus:bundleLibCompileToJarDebug', task ':sentry_flutter:checkKotlinGradlePluginConfigurationErrors', task ':sentry_flutter:preBuild', task ':sentry_flutter:preDebugBuild', task ':sentry_flutter:generateDebugResources', task ':sentry_flutter:packageDebugResources', task ':sentry_flutter:processDebugNavigationResources', task ':sentry_flutter:parseDebugLocalResources', task ':sentry_flutter:generateDebugRFile', task ':sentry_flutter:compileDebugKotlin']
+Tasks that were excluded: []
+Resolve mutations for :package_info_plus:checkKotlinGradlePluginConfigurationErrors (Thread[#835,Execution worker Thread 13,5,main]) started.
+:package_info_plus:checkKotlinGradlePluginConfigurationErrors (Thread[#835,Execution worker Thread 13,5,main]) started.
+Invalidating in-memory cache of C:\TC\BIN\DS\All Program\dart\phase2_project\android\.gradle\9.1.0\executionHistory\executionHistory.bin
+
+> Task :package_info_plus:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':package_info_plus:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :package_info_plus:preBuild (Thread[#835,Execution worker Thread 13,5,main]) started.
+:package_info_plus:preBuild (Thread[#827,Execution worker Thread 5,5,main]) started.
+
+> Task :package_info_plus:preBuild UP-TO-DATE
+Skipping task ':package_info_plus:preBuild' as it has no actions.
+Resolve mutations for :package_info_plus:preDebugBuild (Thread[#827,Execution worker Thread 5,5,main]) started.
+:package_info_plus:preDebugBuild (Thread[#827,Execution worker Thread 5,5,main]) started.
+
+> Task :package_info_plus:preDebugBuild UP-TO-DATE
+Skipping task ':package_info_plus:preDebugBuild' as it has no actions.
+Resolve mutations for :package_info_plus:generateDebugResources (Thread[#827,Execution worker Thread 5,5,main]) started.
+:package_info_plus:generateDebugResources (Thread[#827,Execution worker Thread 5,5,main]) started.
+
+> Task :package_info_plus:generateDebugResources UP-TO-DATE
+Caching disabled for task ':package_info_plus:generateDebugResources' because:
+  Build cache is disabled
+Skipping task ':package_info_plus:generateDebugResources' as it is up-to-date.
+Resolve mutations for :package_info_plus:packageDebugResources (Thread[#827,Execution worker Thread 5,5,main]) started.
+:package_info_plus:packageDebugResources (Thread[#827,Execution worker Thread 5,5,main]) started.
+
+> Task :package_info_plus:packageDebugResources UP-TO-DATE
+Caching disabled for task ':package_info_plus:packageDebugResources' because:
+  Build cache is disabled
+Skipping task ':package_info_plus:packageDebugResources' as it is up-to-date.
+Resolve mutations for :package_info_plus:processDebugNavigationResources (Thread[#827,Execution worker Thread 5,5,main]) started.
+:package_info_plus:processDebugNavigationResources (Thread[#827,Execution worker Thread 5,5,main]) started.
+
+> Task :package_info_plus:processDebugNavigationResources UP-TO-DATE
+Caching disabled for task ':package_info_plus:processDebugNavigationResources' because:
+  Build cache is disabled
+Skipping task ':package_info_plus:processDebugNavigationResources' as it is up-to-date.
+Resolve mutations for :package_info_plus:parseDebugLocalResources (Thread[#827,Execution worker Thread 5,5,main]) started.
+:package_info_plus:parseDebugLocalResources (Thread[#824,Execution worker Thread 2,5,main]) started.
+
+> Task :package_info_plus:parseDebugLocalResources UP-TO-DATE
+Caching disabled for task ':package_info_plus:parseDebugLocalResources' because:
+  Build cache is disabled
+Skipping task ':package_info_plus:parseDebugLocalResources' as it is up-to-date.
+Resolve mutations for :package_info_plus:generateDebugRFile (Thread[#824,Execution worker Thread 2,5,main]) started.
+:package_info_plus:generateDebugRFile (Thread[#824,Execution worker Thread 2,5,main]) started.
+
+> Task :package_info_plus:generateDebugRFile UP-TO-DATE
+Caching disabled for task ':package_info_plus:generateDebugRFile' because:
+  Build cache is disabled
+Skipping task ':package_info_plus:generateDebugRFile' as it is up-to-date.
+Resolve mutations for :package_info_plus:compileDebugKotlin (Thread[#824,Execution worker Thread 2,5,main]) started.
+:package_info_plus:compileDebugKotlin (Thread[#824,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :package_info_plus:javaPreCompileDebug (Thread[#823,Execution worker,5,main]) started.
+:package_info_plus:javaPreCompileDebug (Thread[#823,Execution worker,5,main]) started.
+
+> Task :package_info_plus:javaPreCompileDebug UP-TO-DATE
+Caching disabled for task ':package_info_plus:javaPreCompileDebug' because:
+  Build cache is disabled
+Skipping task ':package_info_plus:javaPreCompileDebug' as it is up-to-date.
+Resolve mutations for :sentry_flutter:checkKotlinGradlePluginConfigurationErrors (Thread[#823,Execution worker,5,main]) started.
+:sentry_flutter:checkKotlinGradlePluginConfigurationErrors (Thread[#836,Execution worker Thread 14,5,main]) started.
+
+> Task :sentry_flutter:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':sentry_flutter:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :sentry_flutter:preBuild (Thread[#823,Execution worker,5,main]) started.
+:sentry_flutter:preBuild (Thread[#823,Execution worker,5,main]) started.
+
+> Task :sentry_flutter:preBuild UP-TO-DATE
+Skipping task ':sentry_flutter:preBuild' as it has no actions.
+Resolve mutations for :sentry_flutter:preDebugBuild (Thread[#823,Execution worker,5,main]) started.
+:sentry_flutter:preDebugBuild (Thread[#823,Execution worker,5,main]) started.
+
+> Task :sentry_flutter:preDebugBuild UP-TO-DATE
+Skipping task ':sentry_flutter:preDebugBuild' as it has no actions.
+Resolve mutations for :sentry_flutter:generateDebugResources (Thread[#823,Execution worker,5,main]) started.
+:sentry_flutter:generateDebugResources (Thread[#823,Execution worker,5,main]) started.
+
+> Task :sentry_flutter:generateDebugResources UP-TO-DATE
+Caching disabled for task ':sentry_flutter:generateDebugResources' because:
+  Build cache is disabled
+Skipping task ':sentry_flutter:generateDebugResources' as it is up-to-date.
+Resolve mutations for :sentry_flutter:packageDebugResources (Thread[#823,Execution worker,5,main]) started.
+:sentry_flutter:packageDebugResources (Thread[#823,Execution worker,5,main]) started.
+
+> Task :sentry_flutter:packageDebugResources UP-TO-DATE
+Caching disabled for task ':sentry_flutter:packageDebugResources' because:
+  Build cache is disabled
+Skipping task ':sentry_flutter:packageDebugResources' as it is up-to-date.
+Resolve mutations for :sentry_flutter:processDebugNavigationResources (Thread[#823,Execution worker,5,main]) started.
+:sentry_flutter:processDebugNavigationResources (Thread[#823,Execution worker,5,main]) started.
+
+> Task :sentry_flutter:processDebugNavigationResources UP-TO-DATE
+Caching disabled for task ':sentry_flutter:processDebugNavigationResources' because:
+  Build cache is disabled
+Skipping task ':sentry_flutter:processDebugNavigationResources' as it is up-to-date.
+Resolve mutations for :sentry_flutter:parseDebugLocalResources (Thread[#823,Execution worker,5,main]) started.
+:sentry_flutter:parseDebugLocalResources (Thread[#823,Execution worker,5,main]) started.
+
+> Task :sentry_flutter:parseDebugLocalResources UP-TO-DATE
+Caching disabled for task ':sentry_flutter:parseDebugLocalResources' because:
+  Build cache is disabled
+Skipping task ':sentry_flutter:parseDebugLocalResources' as it is up-to-date.
+Resolve mutations for :sentry_flutter:generateDebugRFile (Thread[#823,Execution worker,5,main]) started.
+:sentry_flutter:generateDebugRFile (Thread[#823,Execution worker,5,main]) started.
+
+> Task :sentry_flutter:generateDebugRFile UP-TO-DATE
+Caching disabled for task ':sentry_flutter:generateDebugRFile' because:
+  Build cache is disabled
+Skipping task ':sentry_flutter:generateDebugRFile' as it is up-to-date.
+
+> Task :package_info_plus:compileDebugKotlin
+Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :package_info_plus:compileDebugAndroidTestKotlin
+GradleBuildProject.Builder should not be accessed through AnalyticsConfiguratorService after AnalyticsService is created. Analytics information of this build might be incomplete.
+Caching disabled for task ':package_info_plus:compileDebugKotlin' because:
+  Build cache is disabled
+Task ':package_info_plus:compileDebugKotlin' is not up-to-date because:
+  Value of input property 'kotlinJavaToolchainProvider.javaVersion' has changed for task ':package_info_plus:compileDebugKotlin'
+The input changes require a full rebuild for incremental task ':package_info_plus:compileDebugKotlin'.
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\debug\kotlin', not found
+Kotlin source files: C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\package_info_plus-9.0.1\android\src\main\kotlin\dev\fluttercommunity\plus\packageinfo\PackageInfoPlugin.kt
+Java source files: 
+Script source files: 
+Script file extensions: 
+Using Kotlin/JVM incremental compilation
+[KOTLIN] Kotlin compilation 'jdkHome' argument: null
+i: Options for KOTLIN DAEMON: IncrementalCompilationOptions(super=CompilationOptions(compilerMode=INCREMENTAL_COMPILER, targetPlatform=JVM, reportCategories=[0], reportSeverity=2, requestedCompilationResults=[0], kotlinScriptExtensions=[], generateCompilerRefIndex=false), sourceChanges=org.jetbrains.kotlin.buildtools.api.SourcesChanges$Unknown@62633344, classpathChanges=NotAvailableDueToMissingClasspathSnapshot, workingDir=C:\TC\BIN\DS\All Program\dart\phase2_project\build\package_info_plus\kotlin\compileDebugKotlin\cacheable, multiModuleICSettings=null, icFeatures=IncrementalCompilationFeatures(usePreciseJavaTracking=true, withAbiSnapshot=false, preciseCompilationResultsBackup=true, keepIncrementalCompilationCachesInMemory=true, enableUnsafeIncrementalCompilationForMultiplatform=false, enableMonotonousIncrementalCompileSetExpansion=true), outputFiles=[C:\TC\BIN\DS\All Program\dart\phase2_project\build\package_info_plus\tmp\kotlin-classes\debug, C:\TC\BIN\DS\All Program\dart\phase2_project\build\package_info_plus\kotlin\compileDebugKotlin\cacheable, C:\TC\BIN\DS\All Program\dart\phase2_project\build\package_info_plus\kotlin\compileDebugKotlin\local-state])
+i: Finished executing kotlin compiler using DAEMON strategy
+Resolve mutations for :package_info_plus:compileDebugJavaWithJavac (Thread[#824,Execution worker Thread 2,5,main]) started.
+:package_info_plus:compileDebugJavaWithJavac (Thread[#824,Execution worker Thread 2,5,main]) started.
+
+> Task :package_info_plus:compileDebugJavaWithJavac NO-SOURCE
+Skipping task ':package_info_plus:compileDebugJavaWithJavac' as it has no source files and no previous output files.
+Resolve mutations for :package_info_plus:bundleLibCompileToJarDebug (Thread[#824,Execution worker Thread 2,5,main]) started.
+:package_info_plus:bundleLibCompileToJarDebug (Thread[#824,Execution worker Thread 2,5,main]) started.
+
+> Task :package_info_plus:bundleLibCompileToJarDebug UP-TO-DATE
+Caching disabled for task ':package_info_plus:bundleLibCompileToJarDebug' because:
+  Build cache is disabled
+  Simple merging task
+Skipping task ':package_info_plus:bundleLibCompileToJarDebug' as it is up-to-date.
+work action resolve classes.jar (project :package_info_plus) (Thread[#824,Execution worker Thread 2,5,main]) started.
+Resolve mutations for :sentry_flutter:compileDebugKotlin (Thread[#824,Execution worker Thread 2,5,main]) started.
+:sentry_flutter:compileDebugKotlin (Thread[#824,Execution worker Thread 2,5,main]) started.
+
+> Task :sentry_flutter:compileDebugKotlin FAILED
+Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :sentry_flutter:compileDebugAndroidTestKotlin
+GradleBuildProject.Builder should not be accessed through AnalyticsConfiguratorService after AnalyticsService is created. Analytics information of this build might be incomplete.
+Caching disabled for task ':sentry_flutter:compileDebugKotlin' because:
+  Build cache is disabled
+Task ':sentry_flutter:compileDebugKotlin' is not up-to-date because:
+  Task has failed previously.
+The input changes require a full rebuild for incremental task ':sentry_flutter:compileDebugKotlin'.
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\java', not found
+file or directory 'C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\debug\kotlin', not found
+Kotlin source files: C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\kotlin\io\sentry\flutter\SentryFlutter.kt, C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\kotlin\io\sentry\flutter\SentryFlutterPlugin.kt, C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\kotlin\io\sentry\flutter\SentryFlutterReplayBreadcrumbConverter.kt, C:\Users\nsyam\AppData\Local\Pub\Cache\hosted\pub.dev\sentry_flutter-8.14.2\android\src\main\kotlin\io\sentry\flutter\SentryFlutterReplayRecorder.kt
+Java source files: 
+Script source files: 
+Script file extensions: 
+Using Kotlin/JVM incremental compilation
+[KOTLIN] Kotlin compilation 'jdkHome' argument: null
+i: Options for KOTLIN DAEMON: IncrementalCompilationOptions(super=CompilationOptions(compilerMode=INCREMENTAL_COMPILER, targetPlatform=JVM, reportCategories=[0], reportSeverity=2, requestedCompilationResults=[0], kotlinScriptExtensions=[], generateCompilerRefIndex=false), sourceChanges=org.jetbrains.kotlin.buildtools.api.SourcesChanges$Unknown@62633344, classpathChanges=NotAvailableDueToMissingClasspathSnapshot, workingDir=C:\TC\BIN\DS\All Program\dart\phase2_project\build\sentry_flutter\kotlin\compileDebugKotlin\cacheable, multiModuleICSettings=null, icFeatures=IncrementalCompilationFeatures(usePreciseJavaTracking=true, withAbiSnapshot=false, preciseCompilationResultsBackup=true, keepIncrementalCompilationCachesInMemory=true, enableUnsafeIncrementalCompilationForMultiplatform=false, enableMonotonousIncrementalCompileSetExpansion=true), outputFiles=[C:\TC\BIN\DS\All Program\dart\phase2_project\build\sentry_flutter\tmp\kotlin-classes\debug, C:\TC\BIN\DS\All Program\dart\phase2_project\build\sentry_flutter\kotlin\compileDebugKotlin\cacheable, C:\TC\BIN\DS\All Program\dart\phase2_project\build\sentry_flutter\kotlin\compileDebugKotlin\local-state])
+e: Language version 1.6 is no longer supported; use version 2.0 or greater instead.
+i: Finished executing kotlin compiler using DAEMON strategy
+Build 428571c4-e805-4d08-9e50-aaef5edaaa7f is closed
+Build c25eb264-dbab-46d3-95ea-5c26bbd44650 is closed
+
+[Incubating] Problems report is available at: file:///C:/TC/BIN/DS/All%20Program/dart/phase2_project/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':sentry_flutter:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --debug option to get more log output.
+> Run with --scan to generate a Build Scan (Powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':sentry_flutter:compileDebugKotlin'.
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:45)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:342)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:338)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:338)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:327)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:289)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+	at org.gradle.internal.Factories$1.create(Factories.java:31)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:335)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:318)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLock(DefaultWorkerLeaseService.java:323)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:126)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:92)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:78)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:66)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:260)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:237)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:220)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:203)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:170)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:50)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:28)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:68)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:38)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:61)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:26)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:75)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:73)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:48)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:64)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:35)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:62)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:40)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:76)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:136)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:66)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:38)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:297)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:47)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:34)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+	... 29 more
+Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:295)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
+	at org.gradle.internal.Factories$1.create(Factories.java:31)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+	... 2 more
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.1.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 56s
+18 actionable tasks: 3 executed, 15 up-to-date
+Watched directory hierarchies: [C:\flutter\packages\flutter_tools\gradle]
