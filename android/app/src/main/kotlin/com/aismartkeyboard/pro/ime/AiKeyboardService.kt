@@ -8,6 +8,8 @@ import com.aismartkeyboard.pro.ime.channels.InputConnectionChannel
 import com.aismartkeyboard.pro.ime.channels.KeyboardStateChannel
 import com.aismartkeyboard.pro.ime.channels.VoiceRecognitionChannel
 import com.aismartkeyboard.pro.ime.channels.TranslationChannel
+import com.aismartkeyboard.pro.ime.channels.OcrChannel
+import com.aismartkeyboard.pro.ime.channels.SystemChannel
 import io.flutter.embedding.android.FlutterView
 import io.flutter.embedding.engine.FlutterEngine
 
@@ -16,10 +18,15 @@ class AiKeyboardService : InputMethodService() {
     private var flutterEngine: FlutterEngine? = null
     private var flutterView: FlutterView? = null
 
-    private val inputConnectionChannel = InputConnectionChannel { currentInputConnection }
+    private val inputConnectionChannel = InputConnectionChannel(
+        currentInputConnectionProvider = { currentInputConnection },
+        currentEditorInfoProvider = { currentInputEditorInfo },
+    )
     private val keyboardStateChannel = KeyboardStateChannel()
     private val voiceRecognitionChannel by lazy { VoiceRecognitionChannel(this) }
     private val translationChannel = TranslationChannel()
+    private val ocrChannel by lazy { OcrChannel(this) }
+    private val systemChannel by lazy { SystemChannel(this) }
 
     override fun onCreate() {
         super.onCreate()
@@ -45,6 +52,8 @@ class AiKeyboardService : InputMethodService() {
         keyboardStateChannel.attach(messenger)
         voiceRecognitionChannel.attach(messenger)
         translationChannel.attach(messenger)
+        ocrChannel.attach(messenger)
+        systemChannel.attach(messenger)
     }
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
@@ -67,6 +76,8 @@ class AiKeyboardService : InputMethodService() {
         keyboardStateChannel.detach()
         voiceRecognitionChannel.detach()
         translationChannel.detach()
+        ocrChannel.detach()
+        systemChannel.detach()
         super.onDestroy()
     }
 

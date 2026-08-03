@@ -81,6 +81,13 @@ class KeyboardToolbar extends StatelessWidget {
                 isActive: controller.activePanel == ActivePanel.emoji,
                 onTap: controller.toggleEmojiPanel,
               ),
+              _ToolbarIcon(
+                icon: controller.isLightTheme
+                    ? Icons.dark_mode_rounded
+                    : Icons.light_mode_rounded,
+                color: AppColorTokens.tertiary,
+                onTap: controller.toggleTheme,
+              ),
             ],
           );
         },

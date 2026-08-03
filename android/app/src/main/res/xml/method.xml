@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Phase 4 ships one subtype (English/US) to prove the IME registers and
-  runs end-to-end. The remaining languages from the master plan (Telugu,
-  Hindi, Tamil, Kannada, Malayalam, Marathi, Gujarati, Punjabi, Urdu) are
-  added here as additional <subtype> entries in Phase 6 (Voice Module) /
-  Phase 5 (Keyboard UI), once per-language layouts exist to back them.
+  Phase 5 ships two subtypes backed by real, verified key layouts:
+  English (US) and Spanish (España). The remaining languages from the
+  master plan (Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi,
+  Gujarati, Punjabi, Urdu) are NOT registered as typing subtypes here on
+  purpose — they're speech-to-text languages in the Voice module today,
+  and adding a subtype without a verified script layout behind it would
+  let a user select "Hindi" from Android's language picker and silently
+  get an English QWERTY grid. See
+  lib/core/keyboard_layout/keyboard_language.dart for the full rationale
+  and what's needed to add them correctly (authoritative layout data,
+  e.g. Unicode CLDR or AOSP LatinIME's own layout XML).
 -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android">
     <subtype
@@ -12,5 +18,11 @@
         android:imeSubtypeLocale="en_US"
         android:imeSubtypeMode="keyboard"
         android:languageTag="en-US"
+        android:isAsciiCapable="true" />
+    <subtype
+        android:label="@string/subtype_es_es"
+        android:imeSubtypeLocale="es_ES"
+        android:imeSubtypeMode="keyboard"
+        android:languageTag="es-ES"
         android:isAsciiCapable="true" />
 </input-method>

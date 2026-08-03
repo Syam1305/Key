@@ -8,8 +8,8 @@ class VoiceChannel {
   static const _method = MethodChannel('com.aismartkeyboard.pro/voice');
   static const _events = EventChannel('com.aismartkeyboard.pro/voice_events');
 
-  static Future<void> startListening() =>
-      _method.invokeMethod('startListening');
+  static Future<void> startListening({required String languageTag}) =>
+      _method.invokeMethod('startListening', {'languageTag': languageTag});
   static Future<void> stopListening() => _method.invokeMethod('stopListening');
 
   /// Events: `listening_started`, `partial_result` ({text}),

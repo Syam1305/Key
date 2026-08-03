@@ -1,8 +1,5 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
-import '../../core/platform/ime_channel.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/color_tokens.dart';
 import '../../core/widgets/keyboard_row.dart';
@@ -18,45 +15,16 @@ import 'widgets/voice_panel.dart';
 
 /// Main IME keyboard UI.
 class ImeKeyboardView extends StatefulWidget {
-  const ImeKeyboardView({super.key});
+  final KeyboardController controller;
+
+  const ImeKeyboardView({super.key, required this.controller});
 
   @override
   State<ImeKeyboardView> createState() => _ImeKeyboardViewState();
 }
 
 class _ImeKeyboardViewState extends State<ImeKeyboardView> {
-  final KeyboardController _controller = KeyboardController();
-
-  StreamSubscription<Map<String, dynamic>>? _stateSubscription;
-  String? _hostPackage;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _stateSubscription = ImeChannel.stateEvents.listen((event) {
-      switch (event['event']) {
-        case 'keyboard_shown':
-          setState(() {
-            _hostPackage = event['hostPackage'] as String?;
-          });
-          break;
-
-        case 'keyboard_hidden':
-          setState(() {
-            _hostPackage = null;
-          });
-          break;
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _stateSubscription?.cancel();
-    _controller.dispose();
-    super.dispose();
-  }
+  KeyboardController get _controller => widget.controller;
 
   Widget _buildKeyboard() {
     return Column(
@@ -66,6 +34,8 @@ class _ImeKeyboardViewState extends State<ImeKeyboardView> {
           KeyboardRow(
             keys: row,
             onKeyTap: _controller.handleKey,
+            longPressOptionsProvider: _controller.longPressOptions,
+            onLongPressSelect: _controller.typeLongPressVariant,
             shiftActive: _controller.shiftState == ShiftState.on,
             capsLock: _controller.shiftState == ShiftState.capsLock,
           ),
@@ -79,7 +49,6 @@ class _ImeKeyboardViewState extends State<ImeKeyboardView> {
         return _buildKeyboard();
 
       case ActivePanel.ai:
-        // AI panel not implemented yet.
         return _buildKeyboard();
 
       case ActivePanel.emoji:
@@ -116,30 +85,31 @@ class _ImeKeyboardViewState extends State<ImeKeyboardView> {
           ),
         ),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (_hostPackage != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Typing into: $_hostPackage',
-                  style: const TextStyle(
-                    fontSize: 10,
-                    color: AppColorTokens.onSurfaceMuted,
+      child: ListenableBuilder(
+        listenable: _controller,
+        builder: (_, __) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_controller.hostPackage != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Typing into: ${_controller.hostPackage} · '
+                    '${_controller.activeKeyboardLanguage.label}',
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: AppColorTokens.onSurfaceMuted,
+                    ),
                   ),
                 ),
               ),
-            ),
-          KeyboardToolbar(controller: _controller),
-          PredictionBar(controller: _controller),
-          ListenableBuilder(
-            listenable: _controller,
-            builder: (_, __) => _buildBody(),
-          ),
-        ],
+            KeyboardToolbar(controller: _controller),
+            PredictionBar(controller: _controller),
+            _buildBody(),
+          ],
+        ),
       ),
     );
   }

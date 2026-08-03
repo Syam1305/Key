@@ -3,10 +3,6 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/color_tokens.dart';
 import '../keyboard_controller.dart';
 
-/// The "Listening…" surface shown while voice typing is active — a small
-/// animated waveform driven by real mic RMS levels from
-/// `VoiceRecognitionChannel.kt`, plus the live partial transcript so the
-/// user can see what's being recognized before it commits.
 class VoicePanel extends StatelessWidget {
   final KeyboardController controller;
 
@@ -31,7 +27,25 @@ class VoicePanel extends StatelessWidget {
             children: [
               Row(
                 children: [
+                  TextButton.icon(
+                    onPressed: controller.cycleVoiceLanguage,
+                    icon: const Icon(Icons.language_rounded,
+                        size: 16, color: AppColorTokens.onSurfaceMuted),
+                    label: Text(
+                      controller.activeVoiceLanguage.label,
+                      style: const TextStyle(
+                        color: AppColorTokens.onSurfaceMuted,
+                        fontSize: 12,
+                      ),
+                    ),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  ),
                   const Spacer(),
+                  _TranslateToggle(controller: controller),
                   IconButton(
                     icon: const Icon(Icons.keyboard_rounded,
                         size: 20, color: AppColorTokens.onSurfaceMuted),
@@ -40,7 +54,24 @@ class VoicePanel extends StatelessWidget {
                   ),
                 ],
               ),
-              if (hasError) ...[
+              if (controller.isTranslatingVoice) ...[
+                const SizedBox(height: AppSpacing.md),
+                const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColorTokens.badgeTeal,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                const Text(
+                  'Translating…',
+                  style: TextStyle(
+                      color: AppColorTokens.badgeTeal,
+                      fontWeight: FontWeight.w600),
+                ),
+              ] else if (hasError) ...[
                 const Icon(Icons.mic_off_rounded,
                     color: AppColorTokens.error, size: 32),
                 const SizedBox(height: AppSpacing.sm),
@@ -91,6 +122,55 @@ class VoicePanel extends StatelessWidget {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+class _TranslateToggle extends StatelessWidget {
+  final KeyboardController controller;
+
+  const _TranslateToggle({required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    final on = controller.translateVoiceInput;
+    return GestureDetector(
+      onTap: controller.toggleVoiceTranslation,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        padding:
+            const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 4),
+        decoration: BoxDecoration(
+          color: on
+              ? AppColorTokens.badgeTeal.withValues(alpha: 0.20)
+              : Colors.transparent,
+          border: Border.all(
+            color: on ? AppColorTokens.badgeTeal : AppColorTokens.outline,
+          ),
+          borderRadius: BorderRadius.circular(AppSpacing.sm),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.translate_rounded,
+                size: 14,
+                color: on
+                    ? AppColorTokens.badgeTeal
+                    : AppColorTokens.onSurfaceMuted),
+            const SizedBox(width: 4),
+            Text(
+              '→ ${controller.targetLanguage.label}',
+              style: TextStyle(
+                fontSize: 11,
+                color: on
+                    ? AppColorTokens.badgeTeal
+                    : AppColorTokens.onSurfaceMuted,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

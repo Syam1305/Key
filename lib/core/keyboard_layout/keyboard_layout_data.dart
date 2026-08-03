@@ -1,23 +1,29 @@
-import '../../domain/entities/key_type.dart';
+/// Long-press accent/variant popups, keyed by the *lowercase* base
+  /// character. Standard iOS/Android accent sets — deliberately only the
+  /// common Latin diacritics here; this map belongs to the English (US)
+  /// layout specifically (see `KeyboardLanguages.enUS`), not every
+  /// language, since e.g. Spanish's own map differs slightly.
+  static const Map<String, List<String>> enUsLongPress = {
+    'a': ['á', 'à', 'â', 'ä', 'ã', 'å'],
+    'e': ['é', 'è', 'ê', 'ë'],
+    'i': ['í', 'ì', 'î', 'ï'],
+    'o': ['ó', 'ò', 'ô', 'ö', 'õ'],
+    'u': ['ú', 'ù', 'û', 'ü'],
+    's': ['ß', 'ś'],
+    'c': ['ç'],
+    'n': ['ñ'],
+    'y': ['ý'],
+    '.': ['…'],
+    '?': ['¿'],
+    '!': ['¡'],
+  };
 
-/// Data model for a keyboard layout. `basicQwerty` is rendered uppercase
-/// or lowercase dynamically at the widget layer based on shift state (see
-/// `KeyboardController.shiftState`) rather than storing two separate
-/// letter grids — only the symbols layer needs its own grid, since it has
-/// entirely different keys, not just a case change.
-
-class KeyboardKey {
-  final String label;
-  final KeyType type;
-  final int flex;
-
-  const KeyboardKey(this.label, {this.type = KeyType.character, this.flex = 1});
-}
-
-class KeyboardLayoutData {
-  KeyboardLayoutData._();
-
-  static const List<List<KeyboardKey>> basicQwerty = [
+  /// Spanish (España) QWERTY — identical to the English layout except for
+  /// the dedicated `ñ` key at the end of the home row, which is the one
+  /// physical difference on a real es-ES keyboard (everything else,
+  /// including where accents live, is handled via long-press, same as a
+  /// phone keyboard rather than a hardware keyboard).
+  static const List<List<KeyboardKey>> spanishQwerty = [
     [
       KeyboardKey('q'),
       KeyboardKey('w'),
@@ -40,6 +46,7 @@ class KeyboardLayoutData {
       KeyboardKey('j'),
       KeyboardKey('k'),
       KeyboardKey('l'),
+      KeyboardKey('ñ'),
     ],
     [
       KeyboardKey('⇧', type: KeyType.shift, flex: 2),
@@ -62,49 +69,13 @@ class KeyboardLayoutData {
     ],
   ];
 
-  static const List<List<KeyboardKey>> symbols = [
-    [
-      KeyboardKey('1'),
-      KeyboardKey('2'),
-      KeyboardKey('3'),
-      KeyboardKey('4'),
-      KeyboardKey('5'),
-      KeyboardKey('6'),
-      KeyboardKey('7'),
-      KeyboardKey('8'),
-      KeyboardKey('9'),
-      KeyboardKey('0'),
-    ],
-    [
-      KeyboardKey('@'),
-      KeyboardKey('#'),
-      KeyboardKey(r'$'),
-      KeyboardKey('_'),
-      KeyboardKey('&'),
-      KeyboardKey('-'),
-      KeyboardKey('+'),
-      KeyboardKey('('),
-      KeyboardKey(')'),
-      KeyboardKey('/'),
-    ],
-    [
-      KeyboardKey('=\\<', type: KeyType.shift, flex: 2),
-      KeyboardKey('*'),
-      KeyboardKey('"'),
-      KeyboardKey("'"),
-      KeyboardKey(':'),
-      KeyboardKey(';'),
-      KeyboardKey('!'),
-      KeyboardKey('?'),
-      KeyboardKey('⌫', type: KeyType.backspace, flex: 2),
-    ],
-    [
-      KeyboardKey('ABC', type: KeyType.letters, flex: 2),
-      KeyboardKey('🌐', type: KeyType.globe, flex: 1),
-      KeyboardKey(',', flex: 1),
-      KeyboardKey('space', type: KeyType.space, flex: 4),
-      KeyboardKey('.', flex: 1),
-      KeyboardKey('⏎', type: KeyType.enter, flex: 2),
-    ],
-  ];
+  static const Map<String, List<String>> esLongPress = {
+    'a': ['á'],
+    'e': ['é'],
+    'i': ['í'],
+    'o': ['ó'],
+    'u': ['ú', 'ü'],
+    '!': ['¡'],
+    '?': ['¿'],
+  };
 }

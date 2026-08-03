@@ -5,21 +5,13 @@ import com.google.mlkit.nl.translate.TranslateLanguage
 import com.google.mlkit.nl.translate.Translation
 import com.google.mlkit.nl.translate.Translator
 import com.google.mlkit.nl.translate.TranslatorOptions
+import com.google.mlkit.nl.translate.TranslateRemoteModel
 import com.google.mlkit.common.model.DownloadConditions
+import com.google.mlkit.common.model.RemoteModelManager
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
-/**
- * On-device translation via Google ML Kit — satisfies the master plan's
- * "Offline Translation" requirement directly (no network call needed once
- * a language pair's model is downloaded once over Wi-Fi). Language
- * detection uses ML Kit's separate Language Identification model.
- *
- * Each source->target pair needs its own [Translator] instance and its own
- * downloaded model; [translators] caches them by "src-tgt" key so repeat
- * translations in a session don't re-create the client each time.
- */
 class TranslationChannel : MethodChannel.MethodCallHandler {
 
     companion object {
@@ -29,6 +21,7 @@ class TranslationChannel : MethodChannel.MethodCallHandler {
     private var channel: MethodChannel? = null
     private val translators = mutableMapOf<String, Translator>()
     private val languageIdentifier by lazy { LanguageIdentification.getClient() }
+    private val modelManager by lazy { RemoteModelManager.getInstance() }
 
     fun attach(messenger: BinaryMessenger) {
         channel = MethodChannel(messenger, CHANNEL_NAME).also {
@@ -56,7 +49,9 @@ class TranslationChannel : MethodChannel.MethodCallHandler {
                 translate(text, source, target, result)
             }
             "isModelDownloaded" -> {
-                result.success(false)
+                val source = call.argument<String>("source") ?: "en"
+                val target = call.argument<String>("target") ?: "en"
+                isModelDownloaded(source, target, result)
             }
             else -> result.notImplemented()
         }
@@ -108,6 +103,20 @@ class TranslationChannel : MethodChannel.MethodCallHandler {
             }
             .addOnFailureListener { e ->
                 result.error("DETECT_FAILED", e.message, null)
+            }
+    }
+
+    private fun isModelDownloaded(sourceIso: String, targetIso: String, result: MethodChannel.Result) {
+        val sourceTag = mlKitCode(sourceIso)
+        val targetTag = mlKitCode(targetIso)
+
+        modelManager.getDownloadedModels(TranslateRemoteModel::class.java)
+            .addOnSuccessListener { downloaded ->
+                val languages = downloaded.map { it.language }.toSet()
+                result.success(languages.contains(sourceTag) && languages.contains(targetTag))
+            }
+            .addOnFailureListener {
+                result.success(false)
             }
     }
 }

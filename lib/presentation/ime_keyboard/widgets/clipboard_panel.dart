@@ -48,26 +48,43 @@ class ClipboardPanel extends StatelessWidget {
                     itemCount: controller.clipboardItems.length,
                     separatorBuilder: (_, __) =>
                         const SizedBox(height: AppSpacing.xs),
-                    itemBuilder: (context, i) {
+                    iitemBuilder: (context, i) {
                       final text = controller.clipboardItems[i];
-                      return InkWell(
-                        borderRadius: BorderRadius.circular(AppSpacing.sm),
-                        onTap: () => controller.commitClipboardText(text),
-                        child: Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(AppSpacing.sm),
-                          decoration: BoxDecoration(
-                            color: AppColorTokens.surfaceContainer,
-                            borderRadius: BorderRadius.circular(AppSpacing.sm),
-                            border: Border.all(color: AppColorTokens.outline),
-                          ),
-                          child: Text(
-                            text,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                color: AppColorTokens.onSurface, fontSize: 13),
-                          ),
+                      return Container(
+                        decoration: BoxDecoration(
+                          color: AppColorTokens.surfaceContainer,
+                          borderRadius: BorderRadius.circular(AppSpacing.sm),
+                          border: Border.all(color: AppColorTokens.outline),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: InkWell(
+                                borderRadius:
+                                    BorderRadius.circular(AppSpacing.sm),
+                                onTap: () =>
+                                    controller.commitClipboardText(text),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(AppSpacing.sm),
+                                  child: Text(
+                                    text,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                        color: AppColorTokens.onSurface,
+                                        fontSize: 13),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.translate_rounded,
+                                  size: 18, color: AppColorTokens.badgeTeal),
+                              onPressed: () =>
+                                  controller.sendClipboardItemToTranslate(text),
+                              tooltip: 'Translate',
+                            ),
+                          ],
                         ),
                       );
                     },

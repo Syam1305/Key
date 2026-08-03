@@ -41,6 +41,16 @@ class ImeChannel {
     return result ?? '';
   }
 
+  static Future<String> getTextAfterCursor({int maxLength = 300}) async {
+    final result = await _input.invokeMethod<String>(
+      'getTextAfterCursor',
+      {'maxLength': maxLength},
+    );
+    return result ?? '';
+  }
+
+  static Future<void> deleteAll() => _input.invokeMethod('deleteAll');
+
   /// Emits a map per event, e.g.
   /// `{event: "keyboard_shown", inputType: 1, imeAction: 0, hostPackage: "com.whatsapp"}`
   /// or `{event: "keyboard_hidden"}`.

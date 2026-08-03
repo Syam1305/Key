@@ -6,6 +6,8 @@ import '../../domain/entities/key_type.dart';
 class KeyboardRow extends StatelessWidget {
   final List<KeyboardKey> keys;
   final void Function(KeyboardKey key)? onKeyTap;
+  final List<String> Function(KeyboardKey key)? longPressOptionsProvider;
+  final void Function(String variant)? onLongPressSelect;
   final bool shiftActive;
   final bool capsLock;
 
@@ -13,6 +15,8 @@ class KeyboardRow extends StatelessWidget {
     super.key,
     required this.keys,
     this.onKeyTap,
+    this.longPressOptionsProvider,
+    this.onLongPressSelect,
     this.shiftActive = false,
     this.capsLock = false,
   });
@@ -27,6 +31,8 @@ class KeyboardRow extends StatelessWidget {
             onTap: () => onKeyTap?.call(k),
             isActive: k.type == KeyType.shift && (shiftActive || capsLock),
             displayLabelOverride: _labelFor(k),
+            longPressOptionsProvider: longPressOptionsProvider,
+            onLongPressSelect: onLongPressSelect,
           ),
       ],
     );

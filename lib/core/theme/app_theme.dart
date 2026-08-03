@@ -18,6 +18,42 @@ class AppTheme {
       outline: AppColorTokens.outline,
     );
 
+
+    static ThemeData light() {
+    const scheme = ColorScheme.light(
+      surface: Color(0xFFF5F5FA),
+      primary: AppColorTokens.primary,
+      primaryContainer: Color(0xFFE4DBFB),
+      secondary: AppColorTokens.badgeTeal,
+      error: AppColorTokens.error,
+      onSurface: Color(0xFF16161F),
+      outline: Color(0xFFD8D8E4),
+    );
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: scheme.surface,
+      textTheme: AppTypography.textTheme(scheme.onSurface),
+      appBarTheme: AppBarTheme(
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
+        elevation: 0,
+        centerTitle: false,
+        titleTextStyle: AppTypography.textTheme(scheme.onSurface).titleLarge,
+      ),
+      cardTheme: CardThemeData(
+        color: Colors.white,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.keycapRadius),
+          side: const BorderSide(color: Color(0xFFD8D8E4), width: 1),
+        ),
+      ),
+      extensions: const [KeyboardThemeExtension.light],
+    );
+  }
+
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,

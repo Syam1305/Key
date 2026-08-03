@@ -30,6 +30,15 @@ class KeyboardThemeExtension extends ThemeExtension<KeyboardThemeExtension> {
     aiAccent: AppColorTokens.primary,
   );
 
+  static const light = KeyboardThemeExtension(
+    keyFill: Color(0xFFFFFFFF),
+    keyFillPressed: Color(0xFFE4DBFB),
+    keyFillSpecial: Color(0xFFEDEDF4),
+    keyLabel: Color(0xFF16161F),
+    predictionBarFill: Color(0xFFF5F5FA),
+    aiAccent: AppColorTokens.primary,
+  );
+
   @override
   KeyboardThemeExtension copyWith({
     Color? keyFill,

@@ -1,33 +1,40 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
 import 'presentation/ime_keyboard/ime_keyboard_view.dart';
+import 'presentation/ime_keyboard/keyboard_controller.dart';
 
-/// Separate Dart entrypoint from the companion app's `main()`. This is
-/// what `FlutterEngineProvider.kt` executes via
-/// `DartExecutor.DartEntrypoint(bundlePath, "keyboardMain")`. It runs in
-/// its own FlutterEngine, embedded directly into the IME's input view —
-/// entirely independent of the companion app's engine/navigation stack
-/// (see Phase 1: "Split: Companion App vs. Keyboard-Embedded UI").
-///
-/// `vm:entry-point` is required so Dart's tree-shaker/AOT compiler doesn't
-/// strip this function in release builds — the Android side calls it by
-/// name, not through a normal Dart import graph.
 @pragma('vm:entry-point')
 void keyboardMain() {
   runApp(const _ImeRoot());
 }
 
-class _ImeRoot extends StatelessWidget {
+class _ImeRoot extends StatefulWidget {
   const _ImeRoot();
 
   @override
+  State<_ImeRoot> createState() => _ImeRootState();
+}
+
+class _ImeRootState extends State<_ImeRoot> {
+  final KeyboardController _controller = KeyboardController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark(),
-      home: const Material(
-        color: Colors.transparent,
-        child: ImeKeyboardView(),
+    return ListenableBuilder(
+      listenable: _controller,
+      builder: (context, _) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: _controller.isLightTheme ? AppTheme.light() : AppTheme.dark(),
+        home: Material(
+          color: Colors.transparent,
+          child: ImeKeyboardView(controller: _controller),
+        ),
       ),
     );
   }
