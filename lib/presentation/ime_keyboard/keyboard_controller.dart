@@ -19,6 +19,9 @@ import '../../core/voice/voice_language.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../../core/platform/system_channel.dart';
 import '../../core/platform/ocr_channel.dart';
+import '../../core/keyboard_layout/keyboard_language.dart';
+import "../../core/keyboard_layout/keyboard_layout_data.dart";
+import '../../core/keyboard_layout/word_dictionary.dart';
 
 enum KeyboardLayer { letters, symbols }
 

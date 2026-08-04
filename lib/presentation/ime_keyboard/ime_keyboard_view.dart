@@ -12,6 +12,7 @@ import 'widgets/prediction_bar.dart';
 import 'widgets/toolbar.dart';
 import 'widgets/translation_panel.dart';
 import 'widgets/voice_panel.dart';
+import 'widgets/ai_panel.dart';
 
 /// Main IME keyboard UI.
 class ImeKeyboardView extends StatefulWidget {
@@ -65,6 +66,9 @@ class _ImeKeyboardViewState extends State<ImeKeyboardView> {
 
       case ActivePanel.ocr:
         return OcrPanel(controller: _controller);
+
+      case ActivePanel.ai:
+        return AiPanel(controller: _controller);
     }
   }
 

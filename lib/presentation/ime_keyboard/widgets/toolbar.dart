@@ -6,13 +6,7 @@ import '../keyboard_controller.dart';
 
 /// Toolbar displayed above the keyboard.
 ///
-/// Current features:
-/// - AI (placeholder)
-/// - Translate
-/// - Voice
-/// - OCR (placeholder)
-/// - Clipboard
-/// - Emoji
+/// Features: AI, Translate, Voice, OCR, Clipboard, Emoji, Theme toggle.
 class KeyboardToolbar extends StatelessWidget {
   final KeyboardController controller;
 
@@ -20,16 +14,6 @@ class KeyboardToolbar extends StatelessWidget {
     super.key,
     required this.controller,
   });
-
-  void _notReady(BuildContext context, String feature) {
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(
-        content: Text('$feature arrives in a later phase'),
-        duration: const Duration(seconds: 1),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,11 +24,6 @@ class KeyboardToolbar extends StatelessWidget {
         builder: (context, _) {
           return Row(
             children: [
-              _ToolbarIcon(
-                icon: Icons.auto_awesome_rounded,
-                color: AppColorTokens.primary,
-                onTap: () => _notReady(context, 'AI Writing'),
-              ),
               _ToolbarIcon(
                 icon: Icons.translate_rounded,
                 color: AppColorTokens.badgeTeal,

@@ -12,6 +12,7 @@ from .core.settings import settings
 from .db.session import init_models
 from .subscription.router import router as subscription_router
 from .subscription.webhooks import router as subscription_webhooks_router
+from .config import settings
 
 configure_logging()
 configure_monitoring()
