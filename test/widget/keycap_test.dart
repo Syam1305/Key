@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ai_smart_keyboard_pro/core/keyboard_layout/keyboard_layout_data.dart';
 import 'package:ai_smart_keyboard_pro/core/theme/app_theme.dart';
 import 'package:ai_smart_keyboard_pro/core/widgets/keycap.dart';
-import 'package:ai_smart_keyboard_pro/domain/entities/key_type.dart';
 
 /// Tests the Keycap widget in isolation, wrapped only in the app theme
 /// (not the full app) — this is what makes it a widget test rather than

@@ -2,29 +2,58 @@ package com.aismartkeyboard.pro.ime
 
 import android.content.Context
 import android.util.TypedValue
-import android.view.View
-import android.view.ViewGroup
+import android.widget.FrameLayout
 
-/**
- * Keeps view-sizing math out of [AiKeyboardService] itself. A real keyboard
- * needs a predictable, density-independent height; this is intentionally
- * simple for Phase 4's basic layout and gets per-device/per-orientation
- * tuning in Phase 5.
- */
 object KeyboardWindowController {
 
-    private const val DEFAULT_HEIGHT_DP = 260f
+    private const val DEFAULT_HEIGHT_DP = 310f
 
-    fun applyStandardHeight(context: Context, view: View) {
-        val heightPx = TypedValue.applyDimension(
+    fun createInputViewContainer(context: Context): FrameLayout {
+        return KeyboardHeightFrameLayout(
+            context,
+            standardHeightPx(context)
+        )
+    }
+
+    fun standardHeightPx(context: Context): Int {
+        return TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_DIP,
             DEFAULT_HEIGHT_DP,
             context.resources.displayMetrics
         ).toInt()
+    }
 
-        view.layoutParams = ViewGroup.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            heightPx
-        )
+    /**
+     * InputMethodService installs the returned input view with its own layout
+     * params. Reporting the desired measured height here lets its normal
+     * non-fullscreen WRAP_CONTENT window use the keyboard's actual height.
+     */
+    private class KeyboardHeightFrameLayout(
+        context: Context,
+        private val keyboardHeightPx: Int,
+    ) : FrameLayout(context) {
+        override fun onMeasure(
+            widthMeasureSpec: Int,
+            heightMeasureSpec: Int,
+        ) {
+            val width = MeasureSpec.getSize(widthMeasureSpec)
+            val childWidthMeasureSpec = MeasureSpec.makeMeasureSpec(
+                width,
+                MeasureSpec.EXACTLY
+            )
+            val childHeightMeasureSpec = MeasureSpec.makeMeasureSpec(
+                keyboardHeightPx,
+                MeasureSpec.EXACTLY
+            )
+
+            for (index in 0 until childCount) {
+                getChildAt(index).measure(
+                    childWidthMeasureSpec,
+                    childHeightMeasureSpec
+                )
+            }
+
+            setMeasuredDimension(width, keyboardHeightPx)
+        }
     }
 }

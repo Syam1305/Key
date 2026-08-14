@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/color_tokens.dart';
 import '../keyboard_controller.dart';
 
-/// Shows [KeyboardController.clipboardItems] (mocked history for Phase 5 —
+/// Shows [KeyboardController.clipboardItems] (mocked history for Phase 5 â€”
 /// see the controller's doc comment on `ClipboardChannel`). Tapping an
 /// item commits it into the host app's text field.
 class ClipboardPanel extends StatelessWidget {
@@ -14,11 +14,10 @@ class ClipboardPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 200,
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: const BoxDecoration(
-        color: AppColorTokens.surfaceBase,
-        border: Border(top: BorderSide(color: AppColorTokens.outline)),
+        color: Color(0xFFFFFFFF),
+        border: Border(top: BorderSide(color: Color(0xFFE1E5EB))),
       ),
       child: Column(
         children: [
@@ -28,7 +27,7 @@ class ClipboardPanel extends StatelessWidget {
               const Spacer(),
               IconButton(
                 icon: const Icon(Icons.keyboard_rounded,
-                    size: 20, color: AppColorTokens.onSurfaceMuted),
+                    size: 20, color: Color(0xFF68717D)),
                 onPressed: controller.closePanel,
                 tooltip: 'Back to keyboard',
               ),
@@ -40,7 +39,7 @@ class ClipboardPanel extends StatelessWidget {
                     child: Text(
                       'Nothing copied yet',
                       style: TextStyle(
-                          color: AppColorTokens.onSurfaceMuted, fontSize: 13),
+                          color: Color(0xFF68717D), fontSize: 13),
                     ),
                   )
                 : ListView.separated(
@@ -48,13 +47,13 @@ class ClipboardPanel extends StatelessWidget {
                     itemCount: controller.clipboardItems.length,
                     separatorBuilder: (_, __) =>
                         const SizedBox(height: AppSpacing.xs),
-                    iitemBuilder: (context, i) {
+                    itemBuilder: (context, i) {
                       final text = controller.clipboardItems[i];
                       return Container(
                         decoration: BoxDecoration(
-                          color: AppColorTokens.surfaceContainer,
+                          color: Color(0xFFF3F4F6),
                           borderRadius: BorderRadius.circular(AppSpacing.sm),
-                          border: Border.all(color: AppColorTokens.outline),
+                          border: Border.all(color: Color(0xFFE1E5EB)),
                         ),
                         child: Row(
                           children: [
@@ -71,7 +70,7 @@ class ClipboardPanel extends StatelessWidget {
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                        color: AppColorTokens.onSurface,
+                                        color: Color(0xFF1F2933),
                                         fontSize: 13),
                                   ),
                                 ),
@@ -95,3 +94,4 @@ class ClipboardPanel extends StatelessWidget {
     );
   }
 }
+

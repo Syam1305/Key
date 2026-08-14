@@ -1,37 +1,85 @@
 package com.aismartkeyboard.pro.ime
 
 import android.content.Context
+import android.util.Log
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
 
-/**
- * Owns the single long-lived FlutterEngine used by the keyboard. Created
- * once in [KeyboardApplication.onCreate] and fetched from
- * [FlutterEngineCache] every time the IME shows — never recreated per
- * keyboard show/hide. This is the #1 lever for keyboard pop-up latency
- * (see Phase 1 architecture doc).
- *
- * Runs the `keyboardMain` Dart entrypoint (lib/keyboard_entry.dart), which
- * is a *different* entrypoint from the companion app's `main()` — the two
- * are entirely separate Flutter engines/UIs, only sharing Dart source via
- * shared packages, not a shared running engine.
- */
 object FlutterEngineProvider {
+
+    private const val TAG = "IME_DEBUG"
+
     const val ENGINE_ID = "keyboard_engine"
+
     private const val DART_ENTRYPOINT = "keyboardMain"
 
     fun warmUp(context: Context) {
-        if (FlutterEngineCache.getInstance().get(ENGINE_ID) != null) return
 
-        val engine = FlutterEngine(context)
-        engine.dartExecutor.executeDartEntrypoint(
-            DartExecutor.DartEntrypoint.createDefault().let {
-                DartExecutor.DartEntrypoint(it.pathToBundle, DART_ENTRYPOINT)
-            }
+        val cache = FlutterEngineCache.getInstance()
+
+        val existing = cache.get(ENGINE_ID)
+
+        if (existing != null) {
+            Log.d(TAG, "[IME] FlutterEngine already exists")
+            return
+        }
+
+        Log.d(TAG, "[IME] Creating keyboard FlutterEngine")
+
+        val engine = FlutterEngine(context.applicationContext)
+
+        Log.d(
+            TAG,
+            "[IME] Executing Dart entrypoint: $DART_ENTRYPOINT"
         )
-        FlutterEngineCache.getInstance().put(ENGINE_ID, engine)
+
+        val defaultEntrypoint =
+            DartExecutor.DartEntrypoint.createDefault()
+
+        val keyboardEntrypoint = DartExecutor.DartEntrypoint(
+            defaultEntrypoint.pathToBundle,
+            DART_ENTRYPOINT
+        )
+
+        engine.dartExecutor.executeDartEntrypoint(
+            keyboardEntrypoint
+        )
+
+        Log.d(
+            TAG,
+            "[IME] Dart entrypoint execution requested"
+        )
+
+        cache.put(
+            ENGINE_ID,
+            engine
+        )
+
+        Log.d(
+            TAG,
+            "[IME] FlutterEngine cached"
+        )
     }
 
-    fun get(): FlutterEngine? = FlutterEngineCache.getInstance().get(ENGINE_ID)
+    fun get(): FlutterEngine? {
+
+        val engine =
+            FlutterEngineCache.getInstance().get(ENGINE_ID)
+
+        Log.d(
+            TAG,
+            "[IME] FlutterEngine retrieved: ${engine != null}"
+        )
+
+        if (engine != null) {
+            Log.d(
+                TAG,
+                "[IME] Dart executing: " +
+                    engine.dartExecutor.isExecutingDart
+            )
+        }
+
+        return engine
+    }
 }

@@ -18,8 +18,32 @@ class AppTheme {
       outline: AppColorTokens.outline,
     );
 
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: scheme.surface,
+      textTheme: AppTypography.textTheme(scheme.onSurface),
+      appBarTheme: AppBarTheme(
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
+        elevation: 0,
+        centerTitle: false,
+        titleTextStyle: AppTypography.textTheme(scheme.onSurface).titleLarge,
+      ),
+      cardTheme: CardThemeData(
+        color: AppColorTokens.surfaceContainer,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.keycapRadius),
+          side: const BorderSide(color: AppColorTokens.outline, width: 1),
+        ),
+      ),
+      extensions: const [KeyboardThemeExtension.dark],
+    );
+  }
 
-    static ThemeData light() {
+  static ThemeData light() {
     const scheme = ColorScheme.light(
       surface: Color(0xFFF5F5FA),
       primary: AppColorTokens.primary,
@@ -51,31 +75,6 @@ class AppTheme {
         ),
       ),
       extensions: const [KeyboardThemeExtension.light],
-    );
-  }
-
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      colorScheme: scheme,
-      scaffoldBackgroundColor: scheme.surface,
-      textTheme: AppTypography.textTheme(scheme.onSurface),
-      appBarTheme: AppBarTheme(
-        backgroundColor: scheme.surface,
-        foregroundColor: scheme.onSurface,
-        elevation: 0,
-        centerTitle: false,
-        titleTextStyle: AppTypography.textTheme(scheme.onSurface).titleLarge,
-      ),
-      cardTheme: CardThemeData(
-        color: AppColorTokens.surfaceContainer,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.keycapRadius),
-          side: const BorderSide(color: AppColorTokens.outline, width: 1),
-        ),
-      ),
-      extensions: const [KeyboardThemeExtension.dark],
     );
   }
 }

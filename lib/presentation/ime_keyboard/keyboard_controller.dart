@@ -1,27 +1,24 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+
 import '../../core/keyboard_layout/keyboard_layout_data.dart';
+import '../../core/keyboard_layout/keyboard_language.dart';
 import '../../core/keyboard_layout/word_dictionary.dart';
+import '../../core/keyboard_layout/supported_languages.dart';
 import '../../core/platform/ime_channel.dart';
 import '../../core/platform/voice_channel.dart';
-import 'voice_commands.dart';
-import '../../core/keyboard_layout/supported_languages.dart';
 import '../../core/platform/translation_channel.dart';
 import '../../core/platform/ocr_channel.dart';
+import '../../core/platform/system_channel.dart';
 import '../../core/ai/ai_repository_factory.dart';
-import '../../domain/entities/ai_feature.dart';
-import '../../domain/entities/ai_tone.dart';
-import '../../domain/repositories/ai_repository.dart';
-import '../../domain/entities/key_type.dart';
-import '../../domain/entities/shift_state.dart';
 import '../../core/text/text_input_helper.dart';
 import '../../core/voice/voice_language.dart';
-import 'package:flutter/services.dart' show Clipboard, ClipboardData;
-import '../../core/platform/system_channel.dart';
-import '../../core/platform/ocr_channel.dart';
-import '../../core/keyboard_layout/keyboard_language.dart';
-import "../../core/keyboard_layout/keyboard_layout_data.dart";
-import '../../core/keyboard_layout/word_dictionary.dart';
+import '../../domain/entities/ai_feature.dart';
+import '../../domain/entities/ai_tone.dart';
+import '../../domain/entities/shift_state.dart';
+import '../../domain/repositories/ai_repository.dart';
+import 'voice_commands.dart';
 
 enum KeyboardLayer { letters, symbols }
 
@@ -35,14 +32,19 @@ enum ActivePanel {
   ai,
 }
 
-OcrScript ocrScript = OcrScript.latin;
-
 class KeyboardController extends ChangeNotifier {
   KeyboardController() {
     _voiceSub = VoiceChannel.events.listen(_handleVoiceEvent);
     _ocrSub = OcrChannel.events.listen(_handleOcrEvent);
     _stateSub = ImeChannel.stateEvents.listen(_handleStateEvent);
   }
+
+  final ChangeNotifier themeListenable = ChangeNotifier();
+  final ChangeNotifier toolbarListenable = ChangeNotifier();
+  final ChangeNotifier panelListenable = ChangeNotifier();
+  final ChangeNotifier keyboardListenable = ChangeNotifier();
+  final ChangeNotifier predictionsListenable = ChangeNotifier();
+  final ChangeNotifier hostListenable = ChangeNotifier();
 
   KeyboardLayer layer = KeyboardLayer.letters;
   ShiftState shiftState = ShiftState.off;
@@ -53,22 +55,18 @@ class KeyboardController extends ChangeNotifier {
 
   void toggleTheme() {
     isLightTheme = !isLightTheme;
-    notifyListeners();
+    themeListenable.notifyListeners();
+    toolbarListenable.notifyListeners();
   }
 
   String _composingWord = '';
   List<String> predictions = const [];
 
   // --- Host / editor context (Real IME) -----------------------------
-  // Previously only `ImeKeyboardView` tracked this from the state
-  // stream; it lives here now too because privacy gating (password
-  // fields) and sentence-boundary tracking are controller concerns, not
-  // widget concerns.
   String? hostPackage;
   int currentInputType = 0;
   StreamSubscription<Map<String, dynamic>>? _stateSub;
 
-  // --- Typing-assist state (auto-capitalize / double-space-to-period) -
   String? _lastCommittedChar;
   bool _lastCommittedWasSpace = false;
 
@@ -81,9 +79,6 @@ class KeyboardController extends ChangeNotifier {
   static const _typeTextVariationWebPassword = 0x000000e0;
   static const _typeNumberVariationPassword = 0x00000010;
 
-  /// Mirrors Android's `InputType` bitmask so predictions/auto-cap are
-  /// disabled in password fields — the "Privacy Boundary" called out in
-  /// `KeyboardStateChannel`'s doc comment, implemented here.
   bool get isPasswordField {
     final cls = currentInputType & _typeMaskClass;
     final variation = currentInputType & _typeMaskVariation;
@@ -105,18 +100,19 @@ class KeyboardController extends ChangeNotifier {
         currentInputType = (event['inputType'] as num?)?.toInt() ?? 0;
         _lastCommittedChar = null;
         _lastCommittedWasSpace = false;
-        notifyListeners();
+        _setPredictions(const []);
+        hostListenable.notifyListeners();
         break;
 
       case 'keyboard_hidden':
         hostPackage = null;
         currentInputType = 0;
-        notifyListeners();
+        _setPredictions(const []);
+        hostListenable.notifyListeners();
         break;
     }
   }
 
-  // Voice state (Phase 6).
   bool isListening = false;
   String liveTranscript = '';
   double micLevel = 0;
@@ -143,18 +139,13 @@ class KeyboardController extends ChangeNotifier {
   String? aiError;
   StreamSubscription<Map<String, dynamic>>? _ocrSub;
 
-// ===================== Phase 7 - Translation =====================
-
   SupportedLanguage sourceLanguage = SupportedLanguages.byCode('en');
-
   SupportedLanguage targetLanguage = SupportedLanguages.byCode('hi');
 
   String translateInput = '';
-
   String translateOutput = '';
 
   bool isTranslating = false;
-
   String? translateError;
 
   final List<String> clipboardItems = [
@@ -164,7 +155,7 @@ class KeyboardController extends ChangeNotifier {
   ];
 
   List<List<KeyboardKey>> get currentRows => layer == KeyboardLayer.letters
-      ? KeyboardLayoutData.basicQwerty
+      ? activeKeyboardLanguage.letters
       : KeyboardLayoutData.symbols;
 
   bool get isShiftActive => shiftState != ShiftState.off;
@@ -183,8 +174,6 @@ class KeyboardController extends ChangeNotifier {
       case KeyType.enter:
         _commitComposingAnd(null);
         ImeChannel.sendEnter();
-        // A new line is a fresh sentence boundary regardless of what
-        // was typed before it.
         _lastCommittedChar = null;
         _lastCommittedWasSpace = false;
         break;
@@ -192,12 +181,10 @@ class KeyboardController extends ChangeNotifier {
         _cycleShift();
         break;
       case KeyType.symbols:
-        layer = KeyboardLayer.symbols;
-        notifyListeners();
+        _setKeyboardLayer(KeyboardLayer.symbols);
         break;
       case KeyType.letters:
-        layer = KeyboardLayer.letters;
-        notifyListeners();
+        _setKeyboardLayer(KeyboardLayer.letters);
         break;
       case KeyType.globe:
         _cycleKeyboardLanguage();
@@ -206,11 +193,18 @@ class KeyboardController extends ChangeNotifier {
   }
 
   void _cycleKeyboardLanguage() {
-    final list = KeyboardLanguages.available;
+    const list = KeyboardLanguages.available;
     final currentIndex =
         list.indexWhere((l) => l.code == activeKeyboardLanguage.code);
     activeKeyboardLanguage = list[(currentIndex + 1) % list.length];
-    layer = KeyboardLayer.letters;
+    _setKeyboardLayer(KeyboardLayer.letters);
+    hostListenable.notifyListeners();
+  }
+
+  void _setKeyboardLayer(KeyboardLayer nextLayer) {
+    if (layer == nextLayer) return;
+    layer = nextLayer;
+    keyboardListenable.notifyListeners();
     notifyListeners();
   }
 
@@ -226,11 +220,6 @@ class KeyboardController extends ChangeNotifier {
     _commitComposingAnd(symbol);
   }
 
-  /// Punctuation that ends whatever word is being composed rather than
-  /// being glued onto the end of it — without this, typing "hello." would
-  /// leave "hello." sitting in the composing buffer forever, which both
-  /// breaks prefix predictions for the next word and defeats sentence-end
-  /// detection for auto-capitalization.
   static const _autoCommitChars = {'.', ',', '!', '?'};
 
   void _typeCharacter(String rawChar) {
@@ -244,9 +233,6 @@ class KeyboardController extends ChangeNotifier {
         shiftState == ShiftState.off &&
         !isPasswordField &&
         TextInputHelper.isSentenceEnd(_lastCommittedChar)) {
-      // Auto-capitalize: reuse the existing single-shift mechanism so
-      // this one letter capitalizes and shift then falls back off,
-      // exactly like a manual shift-tap would.
       shiftState = ShiftState.on;
     }
 
@@ -257,32 +243,43 @@ class KeyboardController extends ChangeNotifier {
     ImeChannel.setComposingText(_composingWord);
     _updatePredictions();
 
+    var keyboardChanged = false;
     if (shiftState == ShiftState.on) {
       shiftState = ShiftState.off;
+      keyboardChanged = true;
     }
-    notifyListeners();
+    if (keyboardChanged) {
+      keyboardListenable.notifyListeners();
+    }
   }
 
   void _handleBackspace() {
     if (_composingWord.isNotEmpty) {
       _composingWord = _composingWord.substring(0, _composingWord.length - 1);
+
       if (_composingWord.isEmpty) {
+        // Clear the composing text first.
+        ImeChannel.setComposingText('');
         ImeChannel.finishComposingText();
-        ImeChannel.deleteSurroundingText(before: 1, after: 0);
       } else {
+        // Update the existing composing text.
         ImeChannel.setComposingText(_composingWord);
       }
     } else {
-      ImeChannel.deleteSurroundingText(before: 1, after: 0);
+      // Nothing is currently being composed.
+      // Delete the previous committed character.
+      ImeChannel.deleteSurroundingText(
+        before: 1,
+        after: 0,
+      );
     }
+
+    _lastCommittedChar = null;
+    _lastCommittedWasSpace = false;
+
     _updatePredictions();
-    notifyListeners();
   }
 
-  /// Space bar: commits the composing word as normal, *unless* the user
-  /// just typed a space with nothing composed since — in which case this
-  /// is a double-space-to-period tap, so the pending space is replaced
-  /// with ". ".
   void _handleSpace() {
     if (_composingWord.isEmpty &&
         TextInputHelper.isDoubleSpace(
@@ -292,10 +289,11 @@ class KeyboardController extends ChangeNotifier {
       ImeChannel.commitText('. ');
       _lastCommittedChar = '.';
       _lastCommittedWasSpace = false;
-      predictions = isPasswordField
-          ? const []
-          : WordDictionary.nextWordSuggestions(afterSentenceEnd: true);
-      notifyListeners();
+      _setPredictions(
+        isPasswordField
+            ? const []
+            : WordDictionary.nextWordSuggestions(afterSentenceEnd: true),
+      );
       return;
     }
     _commitComposingAnd(' ');
@@ -314,12 +312,14 @@ class KeyboardController extends ChangeNotifier {
       _lastCommittedWasSpace = trailing == ' ';
     }
 
-    predictions = isPasswordField
-        ? const []
-        : WordDictionary.nextWordSuggestions(
-            afterSentenceEnd: TextInputHelper.isSentenceEnd(_lastCommittedChar),
-          );
-    notifyListeners();
+    _setPredictions(
+      isPasswordField
+          ? const []
+          : WordDictionary.nextWordSuggestions(
+              afterSentenceEnd:
+                  TextInputHelper.isSentenceEnd(_lastCommittedChar),
+            ),
+    );
   }
 
   void acceptPrediction(String word) {
@@ -337,18 +337,27 @@ class KeyboardController extends ChangeNotifier {
     _lastCommittedChar = ' ';
     _lastCommittedWasSpace = true;
 
-    predictions =
-        isPasswordField ? const [] : WordDictionary.nextWordSuggestions();
-    notifyListeners();
+    _setPredictions(
+      isPasswordField ? const [] : WordDictionary.nextWordSuggestions(),
+    );
+    keyboardListenable.notifyListeners();
   }
 
   static String _capitalize(String word) =>
       word.isEmpty ? word : word[0].toUpperCase() + word.substring(1);
 
   void _updatePredictions() {
-    predictions = isPasswordField
-        ? const []
-        : WordDictionary.suggestionsFor(_composingWord);
+    _setPredictions(
+      isPasswordField
+          ? const []
+          : WordDictionary.suggestionsFor(_composingWord),
+    );
+  }
+
+  void _setPredictions(List<String> next) {
+    if (listEquals(predictions, next)) return;
+    predictions = next;
+    predictionsListenable.notifyListeners();
   }
 
   void _cycleShift() {
@@ -357,28 +366,27 @@ class KeyboardController extends ChangeNotifier {
       ShiftState.on => ShiftState.capsLock,
       ShiftState.capsLock => ShiftState.off,
     };
-    notifyListeners();
+    keyboardListenable.notifyListeners();
   }
 
   void toggleEmojiPanel() {
     activePanel =
         activePanel == ActivePanel.emoji ? ActivePanel.none : ActivePanel.emoji;
-    notifyListeners();
+    _notifyPanelChanged();
   }
 
   void toggleClipboardPanel() {
     activePanel = activePanel == ActivePanel.clipboard
         ? ActivePanel.none
         : ActivePanel.clipboard;
-    notifyListeners();
+    _notifyPanelChanged();
   }
 
   void toggleTranslatePanel() {
     activePanel = activePanel == ActivePanel.translate
         ? ActivePanel.none
         : ActivePanel.translate;
-
-    notifyListeners();
+    _notifyPanelChanged();
   }
 
   void toggleOcrPanel() {
@@ -388,13 +396,13 @@ class KeyboardController extends ChangeNotifier {
       resetOcrToChooser();
       activePanel = ActivePanel.ocr;
     }
-    notifyListeners();
+    _notifyPanelChanged();
   }
 
   Future<void> toggleAiPanel() async {
     if (activePanel == ActivePanel.ai) {
       activePanel = ActivePanel.none;
-      notifyListeners();
+      _notifyPanelChanged();
       return;
     }
 
@@ -403,12 +411,10 @@ class KeyboardController extends ChangeNotifier {
     aiError = null;
 
     activePanel = ActivePanel.ai;
-    notifyListeners();
+    _notifyPanelChanged();
 
     final existing = await ImeChannel.getTextBeforeCursor(maxLength: 300);
-
     aiInputText = existing;
-
     notifyListeners();
   }
 
@@ -428,7 +434,7 @@ class KeyboardController extends ChangeNotifier {
       VoiceChannel.stopListening();
     }
     activePanel = ActivePanel.none;
-    notifyListeners();
+    _notifyPanelChanged();
   }
 
   void commitEmoji(String emoji) {
@@ -438,7 +444,7 @@ class KeyboardController extends ChangeNotifier {
   void commitClipboardText(String text) {
     ImeChannel.commitText(text);
     activePanel = ActivePanel.none;
-    notifyListeners();
+    _notifyPanelChanged();
   }
 
   void sendClipboardItemToTranslate(String text) {
@@ -446,7 +452,7 @@ class KeyboardController extends ChangeNotifier {
     translateOutput = '';
     translateError = null;
     activePanel = ActivePanel.translate;
-    notifyListeners();
+    _notifyPanelChanged();
   }
 
   Future<void> startOcrCamera() async {
@@ -454,6 +460,7 @@ class KeyboardController extends ChangeNotifier {
     ocrError = null;
     isProcessingOcr = true;
     activePanel = ActivePanel.ocr;
+    _notifyPanelChanged();
     notifyListeners();
 
     await OcrChannel.captureFromCamera(
@@ -466,6 +473,7 @@ class KeyboardController extends ChangeNotifier {
     ocrError = null;
     isProcessingOcr = true;
     activePanel = ActivePanel.ocr;
+    _notifyPanelChanged();
     notifyListeners();
 
     await OcrChannel.pickFromGallery(
@@ -473,8 +481,10 @@ class KeyboardController extends ChangeNotifier {
     );
   }
 
+  OcrScript ocrScript = OcrScript.latin;
+
   void cycleOcrScript() {
-    final list = OcrScripts.available;
+    const list = OcrScripts.available;
     final currentIndex = list.indexOf(ocrScript);
     ocrScript = list[(currentIndex + 1) % list.length];
     notifyListeners();
@@ -514,6 +524,7 @@ class KeyboardController extends ChangeNotifier {
       case 'cancelled':
         isProcessingOcr = false;
         activePanel = ActivePanel.none;
+        _notifyPanelChanged();
         notifyListeners();
         break;
     }
@@ -521,25 +532,20 @@ class KeyboardController extends ChangeNotifier {
 
   void insertOcrText() {
     if (ocrText.isEmpty) return;
-
     ImeChannel.commitText('$ocrText ');
-
     activePanel = ActivePanel.none;
     ocrText = '';
-
+    _notifyPanelChanged();
     notifyListeners();
   }
 
   void sendOcrTextToTranslate() {
     if (ocrText.isEmpty) return;
-
     translateInput = ocrText;
     translateOutput = '';
     translateError = null;
-
     activePanel = ActivePanel.translate;
-
-    notifyListeners();
+    _notifyPanelChanged();
   }
 
   void setAiFeature(AIFeature feature) {
@@ -557,7 +563,6 @@ class KeyboardController extends ChangeNotifier {
 
   void setAiInputText(String text) {
     aiInputText = text;
-    notifyListeners();
   }
 
   Future<void> runAi() async {
@@ -569,12 +574,10 @@ class KeyboardController extends ChangeNotifier {
 
     if (aiFeature == AIFeature.smartReply) {
       final result = await _aiRepository.smartReplies(aiInputText);
-
       result.when(
         success: (replies) => aiSmartReplies = replies,
         failure: (f) => aiError = f.message,
       );
-
       isProcessingAi = false;
       notifyListeners();
       return;
@@ -600,19 +603,14 @@ class KeyboardController extends ChangeNotifier {
 
   void insertAiOutput(String text) {
     if (text.isEmpty) return;
-
     ImeChannel.commitText('$text ');
-
     activePanel = ActivePanel.none;
-
     aiInputText = '';
     aiOutputText = '';
     aiSmartReplies = const [];
-
+    _notifyPanelChanged();
     notifyListeners();
   }
-
-  // --- Voice (Phase 6) ---------------------------------------------------
 
   Future<void> toggleVoice() async {
     if (isListening) {
@@ -623,6 +621,7 @@ class KeyboardController extends ChangeNotifier {
     liveTranscript = '';
     voiceError = null;
     activePanel = ActivePanel.voice;
+    _notifyPanelChanged();
     notifyListeners();
     await VoiceChannel.startListening(languageTag: activeVoiceLanguage.tag);
   }
@@ -631,7 +630,7 @@ class KeyboardController extends ChangeNotifier {
     if (isListening) {
       await VoiceChannel.stopListening();
     }
-    final list = VoiceLanguages.all;
+    const list = VoiceLanguages.all;
     final currentIndex =
         list.indexWhere((l) => l.code == activeVoiceLanguage.code);
     activeVoiceLanguage = list[(currentIndex + 1) % list.length];
@@ -724,8 +723,6 @@ class KeyboardController extends ChangeNotifier {
               textToCommit = '$translated ';
             }
           } catch (_) {
-            // Keep the original transcript rather than losing the
-            // dictation if translation fails.
           } finally {
             isTranslatingVoice = false;
           }
@@ -746,14 +743,13 @@ class KeyboardController extends ChangeNotifier {
     isListening = false;
     liveTranscript = '';
     activePanel = ActivePanel.none;
+    _notifyPanelChanged();
     notifyListeners();
   }
 
   VoiceLanguage activeVoiceLanguage = VoiceLanguages.enUS;
   bool translateVoiceInput = false;
   bool isTranslatingVoice = false;
-
-  // ===================== Phase 7 - Translation =====================
 
   void setSourceLanguage(SupportedLanguage lang) {
     sourceLanguage = lang;
@@ -779,7 +775,6 @@ class KeyboardController extends ChangeNotifier {
 
   void setTranslateInput(String text) {
     translateInput = text;
-    notifyListeners();
   }
 
   Future<void> runTranslation() async {
@@ -791,7 +786,6 @@ class KeyboardController extends ChangeNotifier {
 
     try {
       final detected = await TranslationChannel.detectLanguage(translateInput);
-
       if (detected != null &&
           detected != sourceLanguage.code &&
           SupportedLanguages.all.any((l) => l.code == detected)) {
@@ -803,7 +797,6 @@ class KeyboardController extends ChangeNotifier {
         sourceCode: sourceLanguage.code,
         targetCode: targetLanguage.code,
       );
-
       translateOutput = result;
     } catch (e) {
       translateError = 'Could not translate — model may still be downloading';
@@ -815,14 +808,17 @@ class KeyboardController extends ChangeNotifier {
 
   void insertTranslation() {
     if (translateOutput.isEmpty) return;
-
     ImeChannel.commitText('$translateOutput ');
-
     activePanel = ActivePanel.none;
     translateInput = '';
     translateOutput = '';
-
+    _notifyPanelChanged();
     notifyListeners();
+  }
+
+  void _notifyPanelChanged() {
+    toolbarListenable.notifyListeners();
+    panelListenable.notifyListeners();
   }
 
   @override
@@ -830,6 +826,12 @@ class KeyboardController extends ChangeNotifier {
     _voiceSub?.cancel();
     _ocrSub?.cancel();
     _stateSub?.cancel();
+    themeListenable.dispose();
+    toolbarListenable.dispose();
+    panelListenable.dispose();
+    keyboardListenable.dispose();
+    predictionsListenable.dispose();
+    hostListenable.dispose();
     super.dispose();
   }
 }

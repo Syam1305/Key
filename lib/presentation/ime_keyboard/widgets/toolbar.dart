@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/color_tokens.dart';
 import '../keyboard_controller.dart';
 
@@ -18,12 +17,19 @@ class KeyboardToolbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 40,
+      height: 32,
       child: ListenableBuilder(
-        listenable: controller,
+        listenable: controller.toolbarListenable,
         builder: (context, _) {
           return Row(
             children: [
+              if (controller.activePanel != ActivePanel.none)
+                _ToolbarIcon(
+                  icon: Icons.keyboard_rounded,
+                  color: const Color(0xFF2563EB),
+                  isActive: true,
+                  onTap: controller.closePanel,
+                ),
               _ToolbarIcon(
                 icon: Icons.translate_rounded,
                 color: AppColorTokens.badgeTeal,
@@ -91,24 +97,37 @@ class _ToolbarIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          margin: const EdgeInsets.symmetric(horizontal: 2),
-          decoration: BoxDecoration(
-            color:
-                isActive ? color.withValues(alpha: 0.20) : Colors.transparent,
-            borderRadius: BorderRadius.circular(AppSpacing.sm),
-          ),
-          alignment: Alignment.center,
-          child: Icon(
-            icon,
-            size: 19,
-            color: isActive ? color : AppColorTokens.onSurfaceMuted,
+      child: Tooltip(
+        message: _tooltip,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 1.5, vertical: 3),
+            decoration: BoxDecoration(
+              color: isActive ? color.withValues(alpha: 0.14) : null,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            alignment: Alignment.center,
+            child: Icon(
+              icon,
+              size: 18,
+              color: isActive ? color : const Color(0xFF68717D),
+            ),
           ),
         ),
       ),
     );
+  }
+
+  String get _tooltip {
+    if (icon == Icons.keyboard_rounded) return 'Keyboard';
+    if (icon == Icons.translate_rounded) return 'Translation';
+    if (icon == Icons.mic_rounded) return 'Voice';
+    if (icon == Icons.document_scanner_rounded) return 'OCR';
+    if (icon == Icons.content_paste_rounded) return 'Clipboard';
+    if (icon == Icons.auto_awesome_rounded) return 'AI';
+    if (icon == Icons.emoji_emotions_rounded) return 'Emoji';
+    return 'Theme';
   }
 }

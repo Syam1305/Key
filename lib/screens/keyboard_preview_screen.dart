@@ -27,14 +27,17 @@ class _KeyboardPreviewScreenState extends State<KeyboardPreviewScreen> {
           _typed += ' ';
           break;
         case KeyType.backspace:
-          if (_typed.isNotEmpty)
+          if (_typed.isNotEmpty) {
             _typed = _typed.substring(0, _typed.length - 1);
+          }
           break;
         case KeyType.enter:
           _typed += '\n';
           break;
         case KeyType.shift:
         case KeyType.symbols:
+        case KeyType.letters:
+        case KeyType.globe:
           // Placeholder: shift/symbol layers arrive in Phase 5.
           break;
       }

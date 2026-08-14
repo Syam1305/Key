@@ -3,7 +3,8 @@ import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 import '../theme/app_gradients.dart';
 import '../theme/keyboard_theme_extension.dart';
-import '../keyboard/keyboard_layout_data.dart';
+import 'package:ai_smart_keyboard_pro/domain/entities/keyboard_key.dart';
+import 'package:ai_smart_keyboard_pro/domain/entities/key_type.dart';
 
 /// The product's signature shape: a rounded-square "keycap", reused for
 /// every key on the preview keyboard. The Enter key wears the brand
@@ -52,7 +53,7 @@ class _KeycapState extends State<Keycap> {
                 ? []
                 : [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.35),
+                      color: Colors.black.withValues(alpha: 0.35),
                       blurRadius: 0,
                       offset: const Offset(0, 2),
                     ),

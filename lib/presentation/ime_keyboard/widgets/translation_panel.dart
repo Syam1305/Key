@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/keyboard_layout/supported_languages.dart';
 import '../../../core/platform/translation_channel.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -13,11 +13,10 @@ class TranslationPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 240,
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: const BoxDecoration(
-        color: AppColorTokens.surfaceBase,
-        border: Border(top: BorderSide(color: AppColorTokens.outline)),
+        color: Color(0xFFFFFFFF),
+        border: Border(top: BorderSide(color: Color(0xFFE1E5EB))),
       ),
       child: ListenableBuilder(
         listenable: controller,
@@ -35,7 +34,7 @@ class TranslationPanel extends StatelessWidget {
                   ),
                   IconButton(
                     icon: const Icon(Icons.swap_horiz_rounded,
-                        size: 20, color: AppColorTokens.onSurfaceMuted),
+                        size: 20, color: Color(0xFF68717D)),
                     onPressed: controller.swapLanguages,
                     tooltip: 'Swap languages',
                   ),
@@ -47,7 +46,7 @@ class TranslationPanel extends StatelessWidget {
                   ),
                   IconButton(
                     icon: const Icon(Icons.keyboard_rounded,
-                        size: 20, color: AppColorTokens.onSurfaceMuted),
+                        size: 20, color: Color(0xFF68717D)),
                     onPressed: controller.closePanel,
                     tooltip: 'Back to keyboard',
                   ),
@@ -64,13 +63,13 @@ class TranslationPanel extends StatelessWidget {
                   maxLines: null,
                   expands: true,
                   style: const TextStyle(
-                      color: AppColorTokens.onSurface, fontSize: 14),
+                      color: Color(0xFF1F2933), fontSize: 14),
                   decoration: InputDecoration(
-                    hintText: 'Type text to translate…',
+                    hintText: 'Type text to translateâ€¦',
                     hintStyle:
-                        const TextStyle(color: AppColorTokens.onSurfaceMuted),
+                        const TextStyle(color: Color(0xFF68717D)),
                     filled: true,
-                    fillColor: AppColorTokens.surfaceContainer,
+                    fillColor: Color(0xFFF3F4F6),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(AppSpacing.sm),
                       borderSide: BorderSide.none,
@@ -120,7 +119,7 @@ class TranslationPanel extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.all(AppSpacing.sm),
                           decoration: BoxDecoration(
-                            color: AppColorTokens.surfaceContainer,
+                            color: Color(0xFFF3F4F6),
                             borderRadius: BorderRadius.circular(AppSpacing.sm),
                           ),
                           child: Text(
@@ -129,8 +128,8 @@ class TranslationPanel extends StatelessWidget {
                                 : controller.translateOutput,
                             style: TextStyle(
                               color: controller.translateOutput.isEmpty
-                                  ? AppColorTokens.onSurfaceMuted
-                                  : AppColorTokens.onSurface,
+                                  ? Color(0xFF68717D)
+                                  : Color(0xFF1F2933),
                               fontSize: 14,
                             ),
                           ),
@@ -207,7 +206,7 @@ class _OfflineBadgeState extends State<_OfflineBadge> {
           ready ? Icons.offline_bolt_rounded : Icons.cloud_download_rounded,
           size: 12,
           color:
-              ready ? AppColorTokens.badgeTeal : AppColorTokens.onSurfaceMuted,
+              ready ? AppColorTokens.badgeTeal : Color(0xFF68717D),
         ),
         const SizedBox(width: 3),
         Text(
@@ -216,7 +215,7 @@ class _OfflineBadgeState extends State<_OfflineBadge> {
             fontSize: 10,
             color: ready
                 ? AppColorTokens.badgeTeal
-                : AppColorTokens.onSurfaceMuted,
+                : Color(0xFF68717D),
           ),
         ),
       ],
@@ -236,8 +235,8 @@ class _LanguageDropdown extends StatelessWidget {
       value: value.code,
       isExpanded: true,
       underline: const SizedBox.shrink(),
-      dropdownColor: AppColorTokens.surfaceContainer,
-      style: const TextStyle(color: AppColorTokens.onSurface, fontSize: 13),
+      dropdownColor: Color(0xFFF3F4F6),
+      style: const TextStyle(color: Color(0xFF1F2933), fontSize: 13),
       items: [
         for (final lang in SupportedLanguages.all)
           DropdownMenuItem(value: lang.code, child: Text(lang.label)),
@@ -248,3 +247,4 @@ class _LanguageDropdown extends StatelessWidget {
     );
   }
 }
+

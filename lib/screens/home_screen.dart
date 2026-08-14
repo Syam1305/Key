@@ -6,7 +6,7 @@ import '../../core/theme/app_gradients.dart';
 import '../../core/theme/color_tokens.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/primary_button.dart';
-import 'keyboard_settings_controller.dart';
+import 'package:ai_smart_keyboard_pro/presentation/home/keyboard_settings_controller.dart';
 
 /// Same visual design as Phase 2, now wired to real state: navigation goes
 /// through GoRouter, and "AI suggestions" is a live Riverpod-backed toggle
@@ -132,7 +132,7 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     Switch(
                       value: settings.aiSuggestionsEnabled,
-                      activeColor: AppColorTokens.primary,
+                      activeThumbColor: AppColorTokens.primary,
                       onChanged: (v) => ref
                           .read(keyboardSettingsControllerProvider.notifier)
                           .setAiSuggestionsEnabled(v),
@@ -216,7 +216,7 @@ class _FeatureRow extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: feature.badgeColor.withOpacity(0.18),
+              color: feature.badgeColor.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(10),
             ),
             alignment: Alignment.center,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/color_tokens.dart';
 import '../keyboard_controller.dart';
@@ -11,11 +11,10 @@ class VoicePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 200,
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: const BoxDecoration(
-        color: AppColorTokens.surfaceBase,
-        border: Border(top: BorderSide(color: AppColorTokens.outline)),
+        color: Color(0xFFFFFFFF),
+        border: Border(top: BorderSide(color: Color(0xFFE1E5EB))),
       ),
       child: ListenableBuilder(
         listenable: controller,
@@ -30,11 +29,11 @@ class VoicePanel extends StatelessWidget {
                   TextButton.icon(
                     onPressed: controller.cycleVoiceLanguage,
                     icon: const Icon(Icons.language_rounded,
-                        size: 16, color: AppColorTokens.onSurfaceMuted),
+                        size: 16, color: Color(0xFF68717D)),
                     label: Text(
                       controller.activeVoiceLanguage.label,
                       style: const TextStyle(
-                        color: AppColorTokens.onSurfaceMuted,
+                        color: Color(0xFF68717D),
                         fontSize: 12,
                       ),
                     ),
@@ -48,7 +47,7 @@ class VoicePanel extends StatelessWidget {
                   _TranslateToggle(controller: controller),
                   IconButton(
                     icon: const Icon(Icons.keyboard_rounded,
-                        size: 20, color: AppColorTokens.onSurfaceMuted),
+                        size: 20, color: Color(0xFF68717D)),
                     onPressed: controller.closePanel,
                     tooltip: 'Back to keyboard',
                   ),
@@ -66,7 +65,7 @@ class VoicePanel extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 const Text(
-                  'Translating…',
+                  'Translatingâ€¦',
                   style: TextStyle(
                       color: AppColorTokens.badgeTeal,
                       fontWeight: FontWeight.w600),
@@ -86,7 +85,7 @@ class VoicePanel extends StatelessWidget {
                     level: controller.micLevel, active: controller.isListening),
                 const SizedBox(height: AppSpacing.md),
                 Text(
-                  controller.isListening ? 'Listening…' : 'Starting…',
+                  controller.isListening ? 'Listeningâ€¦' : 'Startingâ€¦',
                   style: const TextStyle(
                       color: AppColorTokens.badgeBlue,
                       fontWeight: FontWeight.w600),
@@ -97,15 +96,15 @@ class VoicePanel extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                   child: Text(
                     controller.liveTranscript.isEmpty
-                        ? 'Say something…'
+                        ? 'Say somethingâ€¦'
                         : controller.liveTranscript,
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: controller.liveTranscript.isEmpty
-                          ? AppColorTokens.onSurfaceMuted
-                          : AppColorTokens.onSurface,
+                          ? Color(0xFF68717D)
+                          : Color(0xFF1F2933),
                       fontSize: 14,
                     ),
                   ),
@@ -146,7 +145,7 @@ class _TranslateToggle extends StatelessWidget {
               ? AppColorTokens.badgeTeal.withValues(alpha: 0.20)
               : Colors.transparent,
           border: Border.all(
-            color: on ? AppColorTokens.badgeTeal : AppColorTokens.outline,
+            color: on ? AppColorTokens.badgeTeal : Color(0xFFE1E5EB),
           ),
           borderRadius: BorderRadius.circular(AppSpacing.sm),
         ),
@@ -157,15 +156,15 @@ class _TranslateToggle extends StatelessWidget {
                 size: 14,
                 color: on
                     ? AppColorTokens.badgeTeal
-                    : AppColorTokens.onSurfaceMuted),
+                    : Color(0xFF68717D)),
             const SizedBox(width: 4),
             Text(
-              '→ ${controller.targetLanguage.label}',
+              'â†’ ${controller.targetLanguage.label}',
               style: TextStyle(
                 fontSize: 11,
                 color: on
                     ? AppColorTokens.badgeTeal
-                    : AppColorTokens.onSurfaceMuted,
+                    : Color(0xFF68717D),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -236,3 +235,4 @@ class _WaveformState extends State<_Waveform>
     );
   }
 }
+

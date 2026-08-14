@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+
 import '../keyboard_layout/keyboard_layout_data.dart';
 import 'keycap.dart';
-import '../../domain/entities/key_type.dart';
 
 class KeyboardRow extends StatelessWidget {
   final List<KeyboardKey> keys;
@@ -23,23 +23,31 @@ class KeyboardRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        for (final k in keys)
-          Keycap(
-            keyData: k,
-            onTap: () => onKeyTap?.call(k),
-            isActive: k.type == KeyType.shift && (shiftActive || capsLock),
-            displayLabelOverride: _labelFor(k),
-            longPressOptionsProvider: longPressOptionsProvider,
-            onLongPressSelect: onLongPressSelect,
-          ),
-      ],
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: _horizontalInset),
+      child: Row(
+        children: [
+          for (final k in keys)
+            Keycap(
+              keyData: k,
+              onTap: () => onKeyTap?.call(k),
+              isActive: k.type == KeyType.shift && (shiftActive || capsLock),
+              displayLabelOverride: _labelFor(k),
+              longPressOptionsProvider: longPressOptionsProvider,
+              onLongPressSelect: onLongPressSelect,
+            ),
+        ],
+      ),
     );
   }
 
+  double get _horizontalInset {
+    final isHomeLetterRow = keys.length == 9 &&
+        keys.every((key) => key.type == KeyType.character && key.flex == 1);
+    return isHomeLetterRow ? 16 : 0;
+  }
+
   String? _labelFor(KeyboardKey k) {
-    if (k.type == KeyType.shift) return capsLock ? '⇪' : '⇧';
     if (k.type != KeyType.character) return null;
     return (shiftActive || capsLock) ? k.label.toUpperCase() : null;
   }

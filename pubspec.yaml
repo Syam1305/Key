@@ -29,7 +29,9 @@ dependencies:
   # Networking
   http: ^1.2.2
 
-  # Crash Reporting
+ # Crash Reporting
+firebase_core: ^4.0.0
+firebase_crashlytics: ^5.2.7
  
 
 dev_dependencies:

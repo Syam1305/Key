@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/color_tokens.dart';
 import '../keyboard_controller.dart';
@@ -6,55 +6,54 @@ import '../keyboard_controller.dart';
 /// A static, single-category emoji grid for Phase 5. Category tabs,
 /// search, GIFs, and stickers (per the master plan's Emoji section) are a
 /// natural follow-up once this panel's plumbing (open/close, commit) is
-/// proven — which is what this phase delivers.
+/// proven â€” which is what this phase delivers.
 class EmojiPanel extends StatelessWidget {
   final KeyboardController controller;
 
   const EmojiPanel({super.key, required this.controller});
 
   static const _emojis = [
-    '😀',
-    '😂',
-    '😍',
-    '🥰',
-    '😎',
-    '🤔',
-    '😅',
-    '😭',
-    '🙌',
-    '👍',
-    '👏',
-    '🙏',
-    '💯',
-    '🔥',
-    '✨',
-    '🎉',
-    '❤️',
-    '💜',
-    '💙',
-    '💚',
-    '😊',
-    '😉',
-    '🤗',
-    '😴',
-    '🚀',
-    '⭐',
-    '☕',
-    '🍕',
-    '🎂',
-    '📌',
-    '✅',
-    '❌',
+    'ðŸ˜€',
+    'ðŸ˜‚',
+    'ðŸ˜',
+    'ðŸ¥°',
+    'ðŸ˜Ž',
+    'ðŸ¤”',
+    'ðŸ˜…',
+    'ðŸ˜­',
+    'ðŸ™Œ',
+    'ðŸ‘',
+    'ðŸ‘',
+    'ðŸ™',
+    'ðŸ’¯',
+    'ðŸ”¥',
+    'âœ¨',
+    'ðŸŽ‰',
+    'â¤ï¸',
+    'ðŸ’œ',
+    'ðŸ’™',
+    'ðŸ’š',
+    'ðŸ˜Š',
+    'ðŸ˜‰',
+    'ðŸ¤—',
+    'ðŸ˜´',
+    'ðŸš€',
+    'â­',
+    'â˜•',
+    'ðŸ•',
+    'ðŸŽ‚',
+    'ðŸ“Œ',
+    'âœ…',
+    'âŒ',
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 200,
       padding: const EdgeInsets.all(AppSpacing.sm),
       decoration: const BoxDecoration(
-        color: AppColorTokens.surfaceBase,
-        border: Border(top: BorderSide(color: AppColorTokens.outline)),
+        color: Color(0xFFFFFFFF),
+        border: Border(top: BorderSide(color: Color(0xFFE1E5EB))),
       ),
       child: Column(
         children: [
@@ -64,7 +63,7 @@ class EmojiPanel extends StatelessWidget {
               const Spacer(),
               IconButton(
                 icon: const Icon(Icons.keyboard_rounded,
-                    size: 20, color: AppColorTokens.onSurfaceMuted),
+                    size: 20, color: Color(0xFF68717D)),
                 onPressed: controller.closePanel,
                 tooltip: 'Back to keyboard',
               ),
@@ -91,3 +90,4 @@ class EmojiPanel extends StatelessWidget {
     );
   }
 }
+

@@ -1,22 +1,9 @@
-import 'package:flutter/material.dart';
-import '../theme/app_spacing.dart';
-import '../theme/app_typography.dart';
-import '../theme/app_gradients.dart';
-import '../theme/keyboard_theme_extension.dart';
-import '../keyboard_layout/keyboard_layout_data.dart';
-import '../../domain/entities/key_type.dart';
+﻿import 'package:flutter/material.dart';
 
-/// The product's signature shape: a rounded-square "keycap". The Enter key
-/// wears the brand gradient; the Shift key gets a highlighted fill when
-/// active (single-shift) or the accent color when caps-locked, so the
-/// keyboard visually communicates state the way a physical keyboard's
-/// Caps Lock LED would.
-///
-/// Also hosts the long-press accent popup: if [longPressOptionsProvider]
-/// returns a non-empty list for this key, a long press opens a small
-/// horizontal strip of variants above the key; dragging left/right
-/// highlights one, and lifting the finger commits whichever is
-/// highlighted (matching Gboard/SwiftKey/iOS's own accent-popup gesture).
+import '../keyboard_layout/keyboard_layout_data.dart';
+import '../theme/app_spacing.dart';
+
+/// Compact Android-style keycap used by the IME keyboard.
 class Keycap extends StatefulWidget {
   final KeyboardKey keyData;
   final String? displayLabelOverride;
@@ -40,6 +27,14 @@ class Keycap extends StatefulWidget {
 }
 
 class _KeycapState extends State<Keycap> {
+  static const _keyFill = Color(0xFFF3F4F6);
+  static const _specialFill = Color(0xFFE5E8ED);
+  static const _pressedFill = Color(0xFFDCE2EA);
+  static const _activeFill = Color(0xFFDDEBFF);
+  static const _labelColor = Color(0xFF1F2933);
+  static const _mutedLabelColor = Color(0xFF4F5966);
+  static const _enterFill = Color(0xFF4D8DFF);
+
   bool _pressed = false;
 
   final LayerLink _link = LayerLink();
@@ -48,7 +43,7 @@ class _KeycapState extends State<Keycap> {
   int _highlighted = 0;
 
   bool get _isSpecial => widget.keyData.type != KeyType.character;
-  bool get _isBrand => widget.keyData.type == KeyType.enter;
+  bool get _isEnter => widget.keyData.type == KeyType.enter;
 
   List<String> get _longPressOptions =>
       widget.longPressOptionsProvider?.call(widget.keyData) ?? const [];
@@ -59,8 +54,6 @@ class _KeycapState extends State<Keycap> {
     final overlay = Overlay.of(context);
     _popupEntry = OverlayEntry(
       builder: (_) => Positioned(
-        // CompositedTransformFollower needs a Positioned/Stack ancestor;
-        // the offset itself is handled by the follower's anchors below.
         child: CompositedTransformFollower(
           link: _link,
           showWhenUnlinked: false,
@@ -68,7 +61,9 @@ class _KeycapState extends State<Keycap> {
           followerAnchor: Alignment.bottomCenter,
           offset: const Offset(0, -6),
           child: _LongPressPopup(
-              options: _popupOptions, highlighted: _highlighted),
+            options: _popupOptions,
+            highlighted: _highlighted,
+          ),
         ),
       ),
     );
@@ -80,9 +75,6 @@ class _KeycapState extends State<Keycap> {
     final box = context.findRenderObject() as RenderBox?;
     if (box == null) return;
 
-    // Approximation: treat each variant bubble as roughly one keycap
-    // wide, centered under the original key. Good enough for a 2-6
-    // option accent strip without needing exact popup geometry.
     final local = box.globalToLocal(globalPosition);
     final keyWidth = box.size.width;
     final centerIndex = (_popupOptions.length - 1) / 2;
@@ -113,13 +105,6 @@ class _KeycapState extends State<Keycap> {
 
   @override
   Widget build(BuildContext context) {
-    final kb = Theme.of(context).extension<KeyboardThemeExtension>()!;
-    final flatFill = _pressed
-        ? kb.keyFillPressed
-        : (widget.isActive
-            ? kb.aiAccent.withValues(alpha: 0.35)
-            : (_isSpecial ? kb.keyFillSpecial : kb.keyFill));
-
     final longPressOptions = _longPressOptions;
     final hasLongPress = longPressOptions.isNotEmpty;
 
@@ -128,6 +113,7 @@ class _KeycapState extends State<Keycap> {
       child: CompositedTransformTarget(
         link: _link,
         child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTapDown: (_) => setState(() => _pressed = true),
           onTapUp: (_) => setState(() => _pressed = false),
           onTapCancel: () => setState(() => _pressed = false),
@@ -146,43 +132,89 @@ class _KeycapState extends State<Keycap> {
           onLongPressCancel:
               hasLongPress ? () => _closePopup(commit: false) : null,
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 80),
-            margin: const EdgeInsets.all(AppSpacing.keycapGap / 2),
-            height: 46,
+            duration: const Duration(milliseconds: 70),
+            curve: Curves.easeOut,
+            margin: const EdgeInsets.symmetric(horizontal: 2.5, vertical: 3),
+            height: 40,
             decoration: BoxDecoration(
-              color: _isBrand ? null : flatFill,
-              gradient: _isBrand ? AppGradients.brand : null,
-              borderRadius: BorderRadius.circular(AppSpacing.keycapRadius),
+              color: _fillColor,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFD7DCE3), width: 0.5),
               boxShadow: _pressed
-                  ? []
+                  ? const []
                   : [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.35),
-                        blurRadius: 0,
-                        offset: const Offset(0, 2),
+                        color: Colors.black.withValues(alpha: 0.10),
+                        blurRadius: 1,
+                        offset: const Offset(0, 1),
                       ),
                     ],
             ),
             alignment: Alignment.center,
-            child: Text(
-              widget.displayLabelOverride ?? widget.keyData.label,
-              style: AppTypography.mono(
-                size: _isSpecial ? 15 : 17,
-                color: _isBrand
-                    ? Colors.white
-                    : (widget.isActive ? kb.aiAccent : kb.keyLabel),
-                weight: FontWeight.w600,
-              ),
-            ),
+            child: _contentForKey(),
           ),
         ),
       ),
     );
   }
+
+  Color get _fillColor {
+    if (_pressed) return _pressedFill;
+    if (_isEnter) return _enterFill;
+    if (widget.isActive) return _activeFill;
+    return _isSpecial ? _specialFill : _keyFill;
+  }
+
+  Widget _contentForKey() {
+    final color = _isEnter ? Colors.white : _labelColor;
+    final mutedColor = _isEnter ? Colors.white : _mutedLabelColor;
+
+    switch (widget.keyData.type) {
+      case KeyType.shift:
+        return Icon(
+          widget.isActive
+              ? Icons.keyboard_capslock_rounded
+              : Icons.arrow_upward_rounded,
+          size: 21,
+          color: widget.isActive ? const Color(0xFF246BCE) : mutedColor,
+        );
+      case KeyType.backspace:
+        return Icon(Icons.backspace_outlined, size: 21, color: mutedColor);
+      case KeyType.globe:
+        return Icon(Icons.language_rounded, size: 20, color: mutedColor);
+      case KeyType.enter:
+        return const Icon(Icons.keyboard_return_rounded,
+            size: 22, color: Colors.white);
+      case KeyType.space:
+        return const Text(
+          'space',
+          style: TextStyle(
+            fontSize: 13,
+            height: 1,
+            color: _mutedLabelColor,
+            fontWeight: FontWeight.w500,
+          ),
+        );
+      case KeyType.symbols:
+      case KeyType.letters:
+      case KeyType.character:
+        return Text(
+          widget.displayLabelOverride ?? widget.keyData.label,
+          maxLines: 1,
+          overflow: TextOverflow.fade,
+          softWrap: false,
+          style: TextStyle(
+            fontSize: _isSpecial ? 13.5 : 18,
+            height: 1,
+            color: _isSpecial ? mutedColor : color,
+            fontWeight: _isSpecial ? FontWeight.w600 : FontWeight.w500,
+            letterSpacing: 0,
+          ),
+        );
+    }
+  }
 }
 
-/// The floating strip of accent/variant characters shown above a key
-/// while it's being long-pressed.
 class _LongPressPopup extends StatelessWidget {
   final List<String> options;
   final int highlighted;
@@ -191,17 +223,17 @@ class _LongPressPopup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final kb = Theme.of(context).extension<KeyboardThemeExtension>()!;
     return Material(
       color: Colors.transparent,
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: kb.keyFillSpecial,
-          borderRadius: BorderRadius.circular(AppSpacing.keycapRadius),
+          color: const Color(0xFFFFFFFF),
+          borderRadius: BorderRadius.circular(AppSpacing.sm),
+          border: Border.all(color: const Color(0xFFD7DCE3)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.45),
+              color: Colors.black.withValues(alpha: 0.18),
               blurRadius: 10,
               offset: const Offset(0, 3),
             ),
@@ -211,24 +243,24 @@ class _LongPressPopup extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             for (var i = 0; i < options.length; i++)
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 80),
+              Container(
                 width: 34,
-                height: 40,
+                height: 38,
                 margin: const EdgeInsets.symmetric(horizontal: 1),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: i == highlighted
-                      ? kb.aiAccent.withValues(alpha: 0.4)
+                      ? const Color(0xFFDDEBFF)
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   options[i],
-                  style: AppTypography.mono(
-                    size: 17,
-                    color: kb.keyLabel,
-                    weight: FontWeight.w600,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    color: _KeycapState._labelColor,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0,
                   ),
                 ),
               ),

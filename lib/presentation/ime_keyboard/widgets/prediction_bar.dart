@@ -1,12 +1,8 @@
-import 'package:flutter/material.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/color_tokens.dart';
-import '../../../core/theme/keyboard_theme_extension.dart';
+﻿import 'package:flutter/material.dart';
+
 import '../keyboard_controller.dart';
 
-/// Real prefix-based suggestions (see `WordDictionary`), not placeholder
-/// text — tapping a suggestion completes the in-progress word via
-/// `KeyboardController.acceptPrediction`.
+/// Real prefix-based suggestions; tapping one completes the current word.
 class PredictionBar extends StatelessWidget {
   final KeyboardController controller;
 
@@ -14,20 +10,22 @@ class PredictionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final kb = Theme.of(context).extension<KeyboardThemeExtension>()!;
-
     return ListenableBuilder(
-      listenable: controller,
+      listenable: controller.predictionsListenable,
       builder: (context, _) {
         if (controller.predictions.isEmpty) {
-          return const SizedBox(height: 36);
+          return const SizedBox(height: 28);
         }
+
         return Container(
-          height: 36,
-          margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-          decoration: BoxDecoration(
-            color: kb.predictionBarFill,
-            borderRadius: BorderRadius.circular(AppSpacing.sm),
+          height: 28,
+          margin: const EdgeInsets.only(bottom: 2),
+          decoration: const BoxDecoration(
+            color: Color(0xFFFFFFFF),
+            border: Border(
+              top: BorderSide(color: Color(0xFFE7EAF0), width: 0.5),
+              bottom: BorderSide(color: Color(0xFFE7EAF0), width: 0.5),
+            ),
           ),
           child: Row(
             children: [
@@ -38,10 +36,13 @@ class PredictionBar extends StatelessWidget {
                     child: Center(
                       child: Text(
                         word,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: AppColorTokens.onSurface,
-                          fontSize: 14,
+                          color: Color(0xFF2B323B),
+                          fontSize: 13,
                           fontWeight: FontWeight.w500,
+                          letterSpacing: 0,
                         ),
                       ),
                     ),

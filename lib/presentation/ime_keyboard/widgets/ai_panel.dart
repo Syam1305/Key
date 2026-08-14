@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/color_tokens.dart';
 import '../../../domain/entities/ai_feature.dart';
@@ -45,11 +45,10 @@ class _AiPanelState extends State<AiPanel> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 260,
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: const BoxDecoration(
-        color: AppColorTokens.surfaceBase,
-        border: Border(top: BorderSide(color: AppColorTokens.outline)),
+        color: Color(0xFFFFFFFF),
+        border: Border(top: BorderSide(color: Color(0xFFE1E5EB))),
       ),
       child: ListenableBuilder(
         listenable: controller,
@@ -81,7 +80,7 @@ class _AiPanelState extends State<AiPanel> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.keyboard_rounded,
-                        size: 20, color: AppColorTokens.onSurfaceMuted),
+                        size: 20, color: Color(0xFF68717D)),
                     onPressed: controller.toggleAiPanel,
                     tooltip: 'Back to keyboard',
                   ),
@@ -111,13 +110,13 @@ class _AiPanelState extends State<AiPanel> {
                   maxLines: null,
                   expands: true,
                   style: const TextStyle(
-                      color: AppColorTokens.onSurface, fontSize: 13),
+                      color: Color(0xFF1F2933), fontSize: 13),
                   decoration: InputDecoration(
-                    hintText: 'Type or edit text…',
+                    hintText: 'Type or edit textâ€¦',
                     hintStyle:
-                        const TextStyle(color: AppColorTokens.onSurfaceMuted),
+                        const TextStyle(color: Color(0xFF68717D)),
                     filled: true,
-                    fillColor: AppColorTokens.surfaceContainer,
+                    fillColor: Color(0xFFF3F4F6),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(AppSpacing.sm),
                       borderSide: BorderSide.none,
@@ -179,7 +178,7 @@ class _AiPanelState extends State<AiPanel> {
       return const Center(
         child: Text('Result will appear here',
             style:
-                TextStyle(color: AppColorTokens.onSurfaceMuted, fontSize: 12)),
+                TextStyle(color: Color(0xFF68717D), fontSize: 12)),
       );
     }
 
@@ -190,12 +189,12 @@ class _AiPanelState extends State<AiPanel> {
             child: Container(
               padding: const EdgeInsets.all(AppSpacing.sm),
               decoration: BoxDecoration(
-                color: AppColorTokens.surfaceContainer,
+                color: Color(0xFFF3F4F6),
                 borderRadius: BorderRadius.circular(AppSpacing.sm),
               ),
               child: Text(controller.aiOutputText,
                   style: const TextStyle(
-                      color: AppColorTokens.onSurface, fontSize: 13)),
+                      color: Color(0xFF1F2933), fontSize: 13)),
             ),
           ),
         ),
@@ -230,14 +229,14 @@ class _Chip extends StatelessWidget {
         padding:
             const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 6),
         decoration: BoxDecoration(
-          color: selected ? color : AppColorTokens.surfaceContainer,
+          color: selected ? color : Color(0xFFF3F4F6),
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: selected ? color : AppColorTokens.outline),
+          border: Border.all(color: selected ? color : Color(0xFFE1E5EB)),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: selected ? Colors.white : AppColorTokens.onSurfaceMuted,
+            color: selected ? Colors.white : Color(0xFF68717D),
             fontSize: 12,
             fontWeight: FontWeight.w600,
           ),
@@ -246,3 +245,4 @@ class _Chip extends StatelessWidget {
     );
   }
 }
+

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/color_tokens.dart';
 import '../keyboard_controller.dart';
@@ -11,11 +11,10 @@ class OcrPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 220,
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: const BoxDecoration(
-        color: AppColorTokens.surfaceBase,
-        border: Border(top: BorderSide(color: AppColorTokens.outline)),
+        color: Color(0xFFFFFFFF),
+        border: Border(top: BorderSide(color: Color(0xFFE1E5EB))),
       ),
       child: ListenableBuilder(
         listenable: controller,
@@ -29,7 +28,7 @@ class OcrPanel extends StatelessWidget {
                   const Spacer(),
                   IconButton(
                     icon: const Icon(Icons.keyboard_rounded,
-                        size: 20, color: AppColorTokens.onSurfaceMuted),
+                        size: 20, color: Color(0xFF68717D)),
                     onPressed: controller.closePanel,
                     tooltip: 'Back to keyboard',
                   ),
@@ -52,9 +51,9 @@ class OcrPanel extends StatelessWidget {
             CircularProgressIndicator(
                 strokeWidth: 2, color: AppColorTokens.badgePink),
             SizedBox(height: AppSpacing.md),
-            Text('Reading image…',
+            Text('Reading imageâ€¦',
                 style: TextStyle(
-                    color: AppColorTokens.onSurfaceMuted, fontSize: 13)),
+                    color: Color(0xFF68717D), fontSize: 13)),
           ],
         ),
       );
@@ -92,13 +91,13 @@ class OcrPanel extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(AppSpacing.sm),
                 decoration: BoxDecoration(
-                  color: AppColorTokens.surfaceContainer,
+                  color: Color(0xFFF3F4F6),
                   borderRadius: BorderRadius.circular(AppSpacing.sm),
                 ),
                 child: Text(
                   controller.ocrText,
                   style: const TextStyle(
-                      color: AppColorTokens.onSurface, fontSize: 13),
+                      color: Color(0xFF1F2933), fontSize: 13),
                 ),
               ),
             ),
@@ -165,9 +164,9 @@ class _ChooserButton extends StatelessWidget {
         width: 100,
         height: 90,
         decoration: BoxDecoration(
-          color: AppColorTokens.surfaceContainer,
+          color: Color(0xFFF3F4F6),
           borderRadius: BorderRadius.circular(AppSpacing.keycapRadius),
-          border: Border.all(color: AppColorTokens.outline),
+          border: Border.all(color: Color(0xFFE1E5EB)),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -176,10 +175,11 @@ class _ChooserButton extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             Text(label,
                 style: const TextStyle(
-                    color: AppColorTokens.onSurface, fontSize: 12)),
+                    color: Color(0xFF1F2933), fontSize: 12)),
           ],
         ),
       ),
     );
   }
 }
+

@@ -4,7 +4,6 @@ import '../../core/keyboard_layout/keyboard_layout_data.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/color_tokens.dart';
 import '../../core/widgets/keyboard_row.dart';
-import '../../domain/entities/key_type.dart';
 
 /// Simple keyboard preview used inside the companion app.
 ///

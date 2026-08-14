@@ -1,0 +1,96 @@
+warning: in the working copy of 'android/app/src/main/kotlin/com/aismartkeyboard/pro/ime/AiKeyboardService.kt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'android/app/src/main/kotlin/com/aismartkeyboard/pro/ime/KeyboardWindowController.kt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/widgets/keyboard_row.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/core/widgets/keycap.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/keyboard_entry.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/main.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/ime_keyboard/ime_keyboard_view.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/ime_keyboard/widgets/prediction_bar.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/presentation/ime_keyboard/widgets/toolbar.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/screens/home_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/screens/keyboard_preview_screen.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/widgets/keyboard_row.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/widgets/keycap.dart', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pubspec.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'test/widget_test.dart', LF will be replaced by CRLF the next time Git touches it
+ .../aismartkeyboard/pro/ime/AiKeyboardService.kt   | 160 [32m++++[m[31m-[m
+ .../pro/ime/FlutterEngineProvider.kt               |  86 [32m++[m[31m-[m
+ .../pro/ime/KeyboardWindowController.kt            |  61 [32m+[m[31m-[m
+ .../pro/ime/channels/InputConnectionChannel.kt     | 533 [32m++++++++++++[m[31m---[m
+ lib/core/ai/ai_repository_factory.dart             |  38 [32m+[m[31m-[m
+ lib/core/keyboard_layout/keyboard_layout_data.dart | 182 [32m++++[m[31m-[m
+ lib/core/theme/app_theme.dart                      |  37 [32m+[m[31m-[m
+ lib/core/widgets/keyboard_row.dart                 |  38 [32m+[m[31m-[m
+ lib/core/widgets/keycap.dart                       | 164 [32m+++[m[31m--[m
+ lib/keyboard_entry.dart                            |  70 [32m+[m[31m-[m
+ lib/main.dart                                      |  17 [32m+[m[31m-[m
+ .../ime_keyboard/ime_keyboard_view.dart            | 179 [32m++[m[31m---[m
+ .../ime_keyboard/keyboard_controller.dart          | 228 [32m+++[m[31m----[m
+ .../ime_keyboard/widgets/ai_panel.dart             |  30 [32m+[m[31m-[m
+ .../ime_keyboard/widgets/clipboard_panel.dart      |  22 [32m+[m[31m-[m
+ .../ime_keyboard/widgets/emoji_panel.dart          |  76 [32m+[m[31m--[m
+ .../ime_keyboard/widgets/ocr_panel.dart            |  24 [32m+[m[31m-[m
+ .../ime_keyboard/widgets/prediction_bar.dart       |  37 [32m+[m[31m-[m
+ lib/presentation/ime_keyboard/widgets/toolbar.dart |  57 [32m+[m[31m-[m
+ .../ime_keyboard/widgets/translation_panel.dart    |  34 [32m+[m[31m-[m
+ .../ime_keyboard/widgets/voice_panel.dart          |  32 [32m+[m[31m-[m
+ .../keyboard_preview/keyboard_preview_screen.dart  |   1 [31m-[m
+ lib/screens/home_screen.dart                       |   6 [32m+[m[31m-[m
+ lib/screens/keyboard_preview_screen.dart           |   5 [32m+[m[31m-[m
+ lib/widgets/keyboard_row.dart                      |  14 [32m+[m[31m-[m
+ lib/widgets/keycap.dart                            |   5 [32m+[m[31m-[m
+ pubspec.yaml                                       |   4 [32m+[m[31m-[m
+ temp_project/.gitignore                            |  45 [31m--[m
+ temp_project/.metadata                             |  30 [31m-[m
+ temp_project/README.md                             |  17 [31m-[m
+ temp_project/analysis_options.yaml                 |  28 [31m-[m
+ temp_project/android/.gitignore                    |  14 [31m-[m
+ temp_project/android/app/build.gradle.kts          |  45 [31m--[m
+ .../android/app/src/debug/AndroidManifest.xml      |   7 [31m-[m
+ .../android/app/src/main/AndroidManifest.xml       |  45 [31m--[m
+ .../com/example/temp_project/MainActivity.kt       |   5 [31m-[m
+ .../main/res/drawable-v21/launch_background.xml    |  12 [31m-[m
+ .../src/main/res/drawable/launch_background.xml    |  12 [31m-[m
+ .../app/src/main/res/mipmap-hdpi/ic_launcher.png   | Bin [31m544[m -> [32m0[m bytes
+ .../app/src/main/res/mipmap-mdpi/ic_launcher.png   | Bin [31m442[m -> [32m0[m bytes
+ .../app/src/main/res/mipmap-xhdpi/ic_launcher.png  | Bin [31m721[m -> [32m0[m bytes
+ .../app/src/main/res/mipmap-xxhdpi/ic_launcher.png | Bin [31m1031[m -> [32m0[m bytes
+ .../src/main/res/mipmap-xxxhdpi/ic_launcher.png    | Bin [31m1443[m -> [32m0[m bytes
+ .../app/src/main/res/values-night/styles.xml       |  18 [31m-[m
+ .../android/app/src/main/res/values/styles.xml     |  18 [31m-[m
+ .../android/app/src/profile/AndroidManifest.xml    |   7 [31m-[m
+ temp_project/android/build.gradle.kts              |  24 [31m-[m
+ temp_project/android/gradle.properties             |   6 [31m-[m
+ .../gradle/wrapper/gradle-wrapper.properties       |   5 [31m-[m
+ temp_project/android/settings.gradle.kts           |  26 [31m-[m
+ temp_project/ios/.gitignore                        |  34 [31m-[m
+ temp_project/ios/Flutter/AppFrameworkInfo.plist    |  24 [31m-[m
+ temp_project/ios/Flutter/Debug.xcconfig            |   1 [31m-[m
+ temp_project/ios/Flutter/Release.xcconfig          |   1 [31m-[m
+ temp_project/ios/Runner.xcodeproj/project.pbxproj  | 644 [31m------------------[m
+ .../project.xcworkspace/contents.xcworkspacedata   |   7 [31m-[m
+ .../xcshareddata/IDEWorkspaceChecks.plist          |   8 [31m-[m
+ .../xcshareddata/WorkspaceSettings.xcsettings      |   8 [31m-[m
+ .../xcshareddata/xcschemes/Runner.xcscheme         | 119 [31m----[m
+ .../Runner.xcworkspace/contents.xcworkspacedata    |   7 [31m-[m
+ .../xcshareddata/IDEWorkspaceChecks.plist          |   8 [31m-[m
+ .../xcshareddata/WorkspaceSettings.xcsettings      |   8 [31m-[m
+ temp_project/ios/Runner/AppDelegate.swift          |  16 [31m-[m
+ .../AppIcon.appiconset/Contents.json               | 122 [31m----[m
+ .../AppIcon.appiconset/Icon-App-1024x1024@1x.png   | Bin [31m10932[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-20x20@1x.png       | Bin [31m295[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-20x20@2x.png       | Bin [31m406[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-20x20@3x.png       | Bin [31m450[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-29x29@1x.png       | Bin [31m282[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-29x29@2x.png       | Bin [31m462[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-29x29@3x.png       | Bin [31m704[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-40x40@1x.png       | Bin [31m406[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-40x40@2x.png       | Bin [31m586[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-40x40@3x.png       | Bin [31m862[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-60x60@2x.png       | Bin [31m862[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-60x60@3x.png       | Bin [31m1674[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-76x76@1x.png       | Bin [31m762[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-76x76@2x.png       | Bin [31m1226[m -> [32m0[m bytes
+ .../AppIcon.appiconset/Icon-App-83.5x83.5@2x.png   | Bin [31m1418[m -> [32m0[m bytes
+ .../LaunchImage.imageset/Contents.json             |  23 [31m-[m
+ .../LaunchImage.imageset/LaunchImage.png           | Bin [31m68[m 
